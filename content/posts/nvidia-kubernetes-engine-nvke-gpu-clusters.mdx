@@ -1,0 +1,174 @@
+---
+title: "Nvidia Kubernetes Engine (NVKE): how it runs GPU clusters"
+description: "NVKE is NVIDIA's open-source management plane for GPU Kubernetes. What KubeCon NA 2026 showed, how it builds customer clusters, and the preview limits."
+date: "2026-12-01"
+tags: ["kubernetes", "nvidia", "gpu", "kubecon"]
+draft: false
+accent: "pine"
+motif: "chip"
+sources:
+  - title: "Building the Next Generation of AI with Open Source (KubeCon + CloudNativeCon North America 2026 schedule, November 10, 2026)"
+    url: "https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1363682"
+  - title: "Keynote recording: Building the Next Generation of AI with Open Source (CNCF on YouTube, CC BY 4.0)"
+    url: "https://www.youtube.com/watch?v=Fp9zjCrabvQ"
+  - title: "NVIDIA Expands Open Source Commitment With OpenShell Contribution and New AI Infrastructure (NVIDIA Blog, November 10, 2026)"
+    url: "https://blogs.nvidia.com/blog/open-source-openshell-infrastructure/"
+  - title: "Manage Kubernetes Clusters for GPU Infrastructure with NVIDIA Kubernetes Engine (NVIDIA Technical Blog, November 10, 2026)"
+    url: "https://developer.nvidia.com/blog/manage-kubernetes-clusters-for-gpu-infrastructure-with-nvidia-kubernetes-engine/"
+  - title: "NVIDIA Kubernetes Engine README (GitHub)"
+    url: "https://github.com/dsx-ai-factory/nvke"
+  - title: "What is NVKE (project documentation)"
+    url: "https://github.com/dsx-ai-factory/nvke/blob/main/docs/overview/what-is-nvke.md"
+  - title: "NVKE supported platforms and versions (project documentation)"
+    url: "https://github.com/dsx-ai-factory/nvke/blob/main/docs/overview/supported-platforms.md"
+  - title: "NVKE preview status and known limitations (project documentation)"
+    url: "https://github.com/dsx-ai-factory/nvke/blob/main/docs/overview/preview-status.md"
+  - title: "Manage node pools (NVKE project documentation)"
+    url: "https://github.com/dsx-ai-factory/nvke/blob/main/docs/workload-clusters/node-pools.md"
+  - title: "NVIDIA Kubernetes Recipes README (GitHub)"
+    url: "https://github.com/dsx-ai-factory/nvkr"
+  - title: "Nvidia opens NVKE and NVKR to manage Kubernetes on GPU infrastructure (TechTarget, November 12, 2026)"
+    url: "https://www.techtarget.com/news/nvidia-opens-nvke-and-nvkr-to-manage-kubernetes-on-gpu-infrastructure/874538/"
+---
+
+NVIDIA Kubernetes Engine (NVKE) is open-source software that an operator installs to run Kubernetes clusters for its customers on its own NVIDIA GPU servers. NVIDIA put it on stage at KubeCon + CloudNativeCon North America 2026 in Salt Lake City, and it is still a preview that the project does not recommend for production workloads.
+
+## The keynote gave NVKE about half a minute
+
+The session is [Building the Next Generation of AI with Open Source](https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1363682), a keynote on November 10 listed for Warren Barkley and Ali Golshan of NVIDIA. Its title and description don't name NVKE.
+
+In the [five-minute recording](https://www.youtube.com/watch?v=Fp9zjCrabvQ), the NVKE part starts at about 3:09 and ends at about 3:38. The speaker calls it an AI factory engine, put together from parts and recipes to make it easier to get from bare hardware to tokens quickly. Then comes a request to try it and send feedback. That stretch does not walk through how it works.
+
+<Figure
+  src="/posts/nvidia-kubernetes-engine-nvke-gpu-clusters/keynote-nvke-slide.webp"
+  alt="A slide titled Managed Kubernetes for AI Factories, reading NVKE, NVIDIA Kubernetes Engine, with a QR code and a GitHub address, beside a speaker on stage"
+  caption="The NVKE slide in NVIDIA's keynote on November 10, 2026. A frame from about 3:17 in the recording, converted to WebP."
+  credit="CNCF, keynote recording on YouTube"
+  creditHref="https://www.youtube.com/watch?v=Fp9zjCrabvQ"
+  license="CC BY 4.0"
+  licenseHref="https://creativecommons.org/licenses/by/4.0/"
+  width={1280}
+  height={720}
+/>
+
+The same day, NVIDIA [announced NVKE](https://blogs.nvidia.com/blog/open-source-openshell-infrastructure/) alongside NVIDIA Kubernetes Recipes (NVKR), which builds the software NVKE deploys, and a third project called NVIDIA Snapshot. The infrastructure detail below comes mainly from the written material, as it stood on December 1.
+
+## NVKE is the layer that creates and runs clusters
+
+NVIDIA's starting point is that AI factory customers often want their GPU capacity through Kubernetes, with the factory operating the clusters. NVKE is the part that creates and runs them. Its [README](https://github.com/dsx-ai-factory/nvke) says it is neither a Kubernetes distribution nor a flavour of Cluster API. The project's [overview](https://github.com/dsx-ai-factory/nvke/blob/main/docs/overview/what-is-nvke.md) says it is built on upstream Kubernetes, kubeadm and Cluster API, under the Apache 2.0 license.
+
+There are two kinds of cluster. A management cluster runs the NVKE API and controllers. Workload clusters run customer applications, and each gets its own control plane, etcd and node pools. The same overview says CNCF has certified that NVKE creates conformant clusters.
+
+<Diagram
+  caption="How an NVKE installation fits together, drawn from NVIDIA's walkthrough and the project overview. Two customer clusters are shown as an example."
+  height={340}
+  nodes={[
+    { id: "seed", label: "Seed cluster", note: "temporary", w: 140, x: 13, y: 52, tone: "paper" },
+    { id: "mgmt", label: "Management\ncluster", note: "NVKE API", w: 150, x: 47, y: 52, tone: "pine" },
+    { id: "nico", label: "NICo", note: "bare-metal machines", w: 170, x: 47, y: 14, tone: "sun" },
+    { id: "a", label: "Customer A", note: "own control plane", w: 160, x: 85, y: 24, tone: "leaf" },
+    { id: "b", label: "Customer B", note: "own control plane", w: 160, x: 85, y: 80, tone: "blush" },
+  ]}
+  edges={[
+    { from: "seed", to: "mgmt", label: "forms", kind: "dashed" },
+    { from: "mgmt", to: "nico", label: "via CAPNICo" },
+    { from: "mgmt", to: "a" },
+    { from: "mgmt", to: "b" },
+  ]}
+/>
+
+The machines come from NVIDIA Infra Controller (NICo), which handles discovery, firmware, network setup and host provisioning. NVKE asks it for servers through CAPNICo, a Cluster API provider. Barkley [told TechTarget](https://www.techtarget.com/news/nvidia-opens-nvke-and-nvkr-to-manage-kubernetes-on-gpu-infrastructure/874538/) that "NVKE isn't meant to replace OpenShift or Rancher," and that because NVKE requests GPU nodes directly from NICo, new and replacement capacity reaches a customer's cluster without a hand-off between teams.
+
+The project's own pages disagree on one detail. The README calls NICo the only compatible infrastructure provider in the preview. The [preview status page](https://github.com/dsx-ai-factory/nvke/blob/main/docs/overview/preview-status.md) calls it the default and says LaunchLayer also works once a deployment enables it.
+
+At preview, the supported Kubernetes version is [pinned to 1.36.3](https://github.com/dsx-ai-factory/nvke/blob/main/docs/overview/supported-platforms.md), networking is OVN-Kubernetes 2.4.2, and nodes run Ubuntu 26.04 LTS or 24.04 LTS.
+
+## From racked servers to a customer cluster
+
+NVIDIA's [technical walkthrough](https://developer.nvidia.com/blog/manage-kubernetes-clusters-for-gpu-infrastructure-with-nvidia-kubernetes-engine/) starts with servers already in a rack. Before the GPU workers, it wants three CPU servers for the management cluster, a separate Linux bootstrap host, and three more CPU servers for the customer cluster's control plane. It also needs a NICo installation with enrolled capacity, a build host, a web server for the node image, a container registry and internet access for open source downloads.
+
+<Flow
+  caption="The order of work in NVIDIA's walkthrough."
+  steps={[
+    { label: "Build", note: "NVKR scripts make the node image and NVKE artifacts" },
+    { label: "Bootstrap", note: "Form the management cluster, then install NVKE on it" },
+    { label: "Publish", note: "Name the releases customers can choose" },
+    { label: "Create", note: "Submit the cluster request" },
+    { label: "Hand over", note: "Share the kubeconfig securely" },
+  ]}
+/>
+
+The bootstrap command starts a single-node kind cluster on the bootstrap host:
+
+```bash
+nvkectl bootstrap site -f site-a.yaml \
+    --nvke-controller-image registry.example.com/nvke/nvke-controller:<tag>
+```
+
+An NVKE controller running there asks NICo for three servers, which NICo boots from your node image. Once all three join, the temporary cluster is deleted. You then install the management plane on the new one.
+
+A customer request names a Kubernetes version and its node pools. This is a trimmed piece of the walkthrough's example, with the NICo, network, release and control-plane settings left out, so it won't work on its own:
+
+```yaml title="customer-a.yaml (excerpt)"
+name: customer-a
+controlPlaneKubernetesVersion: 1.36.3
+etcdEncrypted: true
+nodePools:
+  - name: gpu
+    nodeNamePrefix: gpu
+    desiredNodeCount: 4
+```
+
+On bare metal, a node has to prove its identity with its TPM, through SPIFFE/SPIRE, before it receives join credentials. The cluster shows `Provisioned` once the first control-plane node has run `kubeadm init` and NVKE has installed OVN-Kubernetes and NodeLocal DNSCache. That condition says nothing about GPU workers. The [node pool guide](https://github.com/dsx-ai-factory/nvke/blob/main/docs/workload-clusters/node-pools.md) also says that a new pool on a provisioned cluster reads `Provisioned` before its nodes join.
+
+The GPU software is a separate step too. The operator installs it with AI Cluster Runtime (AICR). NVSentinel detects GPU faults on each node and asks NVKE to remediate them. Both are separate projects in DSX OS, NVIDIA's software stack for AI factories, where NVKE is the Kubernetes management layer.
+
+<Figure
+  src="/posts/nvidia-kubernetes-engine-nvke-gpu-clusters/keynote-dsx-platform-slide.webp"
+  alt="A slide headed The operating layer for AI factories, built in the open, showing the NVIDIA DSX AI Factory Platform with a Kubernetes logo at the centre of DSX OS, above a rendering of data-centre hardware"
+  caption="The DSX AI Factory Platform slide, shown in the same keynote just before the NVKE one. A frame from about 2:52, converted to WebP."
+  credit="CNCF, keynote recording on YouTube"
+  creditHref="https://www.youtube.com/watch?v=Fp9zjCrabvQ"
+  license="CC BY 4.0"
+  licenseHref="https://creativecommons.org/licenses/by/4.0/"
+  width={1280}
+  height={720}
+/>
+
+## Changing a pool doesn't replace running nodes
+
+`desiredNodeCount` is not workload-driven autoscaling. The count changes only when you change it. Lowering it removes only pending nodes that have not started provisioning. Running nodes, and ones already waiting for a NICo machine, stay until you delete them.
+
+Changing a pool's configuration doesn't swap its running nodes either. With auto mode and a `recycleBudget` above zero, NVKE marks outdated nodes a few at a time, but does not drain or delete them. The default budget is zero. You delete marked nodes, or set up a break-fix system to act on the mark.
+
+Deleting a worker comes with a time limit. NVKE cordons the node and evicts pods through the Kubernetes eviction API, which honours PodDisruptionBudgets. It does not evict DaemonSet pods, static pods or finished pods.
+
+<Timeline
+  caption="What happens when you delete a worker node, from the node pool guide."
+  events={[
+    { date: "Start", label: "Cordon, then evict", note: "Each evicted pod gets its own termination grace period." },
+    { date: "100 s", label: "The cut-off", note: "If a pod that had to go is still there, all pods on the node are deleted with no grace period." },
+    { date: "After", label: "Machine goes back to NICo", note: "If the pool is then below its desired count, NVKE provisions a replacement on a free machine of the same instance type." },
+  ]}
+/>
+
+The same forced deletion happens if eviction stops because of an error. My read: a PodDisruptionBudget or a long grace period can't be relied on past those 100 seconds. If a training job needs longer to checkpoint, move it before deleting the node.
+
+## The preview limits start with an open API
+
+<Callout type="warn" title="The API starts open">
+After installation, the NVKE API serves plain HTTP on port 30080 of every management node with authentication off. Any caller on a network you admit can use every endpoint.
+</Callout>
+
+Turning authentication on does not encrypt that port, so the docs say to put your own TLS endpoint in front of it or keep clients on a trusted, isolated network. Authorization is also off at first, and once enabled, an admin or viewer role covers every workload cluster. There are no per-cluster permissions.
+
+The same limitations page lists others:
+
+- Customers get only the admin kubeconfig. NVKE cannot revoke a copy, which stays valid until its client certificate expires.
+- The management cluster does not upgrade, scale or replace itself.
+- There is no procedure for upgrading the management plane, or for backing it up or restoring it.
+- Full-disk encryption images do not protect data at rest, because nodes built from one image share an encryption key.
+
+On signing, NVIDIA's announcement says NVKE and NVKR provide signed, version-pinned images. The docs say you build the images yourself, and tie signing to releases from NVKR's hosted pipeline. The [NVKR README](https://github.com/dsx-ai-factory/nvkr) adds: "No NVKR Release is qualified at preview."
+
+To try NVKE without GPU hardware, the README has a local quickstart on simulated machines, with no NVIDIA account required. It asks for a Linux host or VM with at least 6 CPUs, 12 GiB of free memory and 100 GiB of free disk, plus Docker, virtual TPM support and the tools its guide lists.

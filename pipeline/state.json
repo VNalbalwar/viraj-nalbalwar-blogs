@@ -1,5 +1,5 @@
 {
-  "cursor": 2,
+  "cursor": 3,
   "covered": [
     {
       "slug": "jensen-huang-nvidia-ceo-resigned-reinstated",
@@ -10,6 +10,11 @@
       "slug": "jensen-huang-return-nvidia-investigations",
       "lane": "news",
       "date": "2026-11-26"
+    },
+    {
+      "slug": "nvidia-kubernetes-engine-nvke-gpu-clusters",
+      "lane": "explainer",
+      "date": "2026-12-01"
     }
   ]
 }
