@@ -1,0 +1,211 @@
+---
+title: "Omarchy 4.5 Quattro RS: what's new, and what 4.6 brings"
+description: "The latest stable Omarchy is 4.5.0, Quattro RS. What it changes, how to upgrade, the caveats, and what the 4.6 release candidate adds on top."
+date: "2026-12-03"
+tags: ["omarchy", "linux", "arch-linux", "hyprland"]
+draft: false
+accent: "blush"
+motif: "terminal"
+sources:
+  - title: "Omarchy 4.5 floats, speaks 50 languages, and runs on your Mac (Omarchy News, November 4, 2026)"
+    url: "https://omarchy.org/news/2026/11/omarchy-4-5/"
+  - title: "Omarchy 4.6 runs local models, Fortnite, RTX Sparks, Snapdragons, China (Omarchy News, December 2, 2026)"
+    url: "https://omarchy.org/news/2026/12/omarchy-4-6/"
+  - title: "Omarchy v4.6.0-rc3 release notes (GitHub)"
+    url: "https://github.com/omacom/omarchy/releases/tag/v4.6.0-rc3"
+  - title: "Omarchy v4.0.0, the Quattro release (GitHub)"
+    url: "https://github.com/omacom/omarchy/releases/tag/v4.0.0"
+  - title: "Omarchy releases (GitHub)"
+    url: "https://github.com/omacom/omarchy/releases"
+  - title: "Omarchy downloads (omarchy.org)"
+    url: "https://omarchy.org/"
+  - title: "Omarchy manual: Welcome to Omarchy"
+    url: "https://github.com/omacom/omarchy/blob/quattro/manual/01-welcome-to-omarchy.md"
+  - title: "Omarchy manual: Getting Started"
+    url: "https://github.com/omacom/omarchy/blob/quattro/manual/02-getting-started.md"
+  - title: "Omarchy manual: Updates"
+    url: "https://github.com/omacom/omarchy/blob/quattro/manual/30-updates.md"
+  - title: "Omarchy manual: Mac support"
+    url: "https://github.com/omacom/omarchy/blob/quattro/manual/44-mac-support.md"
+  - title: "Omarchy manual: System snapshots"
+    url: "https://github.com/omacom/omarchy/blob/quattro/manual/47-system-snapshots.md"
+  - title: "Omarchy manual: Security"
+    url: "https://github.com/omacom/omarchy/blob/quattro/manual/48-security.md"
+  - title: "Omarchy manual: Dual Boot Install"
+    url: "https://github.com/omacom/omarchy/blob/quattro/manual/50-dual-boot-install.md"
+  - title: "File: Try Omarchy Default Desktop.png (Wikimedia Commons, CC0)"
+    url: "https://commons.wikimedia.org/wiki/File:Try_Omarchy_Default_Desktop.png"
+  - title: "File: MacBook Neo in Apple Store.jpg (Wikimedia Commons, CC0)"
+    url: "https://commons.wikimedia.org/wiki/File:MacBook_Neo_in_Apple_Store.jpg"
+  - title: "File: Nvidia DGX Spark oblique view dllu.jpg (Wikimedia Commons, CC BY-SA 4.0)"
+    url: "https://commons.wikimedia.org/wiki/File:Nvidia_DGX_Spark_oblique_view_dllu.jpg"
+---
+
+The latest stable Omarchy is 4.5.0, nicknamed Quattro RS. Version 4.6 was announced on December 2, but it is still a release candidate, so which one you want depends on how much breakage you can stomach.
+
+Omarchy is a [Linux distribution built on Arch](https://github.com/omacom/omarchy/blob/quattro/manual/01-welcome-to-omarchy.md), the Hyprland tiling window manager and Quickshell. Plain "Quattro" was [version 4.0.0](https://github.com/omacom/omarchy/releases/tag/v4.0.0), which rebuilt the desktop shell. RS is the first big feature release after it.
+
+<Figure
+  src="/posts/omarchy-4-5-quattro-rs-and-4-6/try-omarchy-desktop.webp"
+  alt="Omarchy desktop with a terminal window showing system details, a titlebar, a top bar and a dock, over a sunset cloud wallpaper"
+  caption="A pre-release Omarchy build (4.0.0.r7033, edge channel) in a virtual machine on a Mac, October 17, 2026, before 4.5.0 came out. Note the window titlebar and the dock. Resized and converted."
+  credit="Schützenpanzer, Wikimedia Commons, CC0"
+  creditHref="https://commons.wikimedia.org/wiki/File:Try_Omarchy_Default_Desktop.png"
+  license="CC0 1.0"
+  licenseHref="https://creativecommons.org/publicdomain/zero/1.0/"
+  width={1400}
+  height={1050}
+/>
+
+<Timeline
+  caption="Omarchy 4 releases in 2026. 4.5.0 is dated by its announcement, the others by GitHub (UTC)."
+  events={[
+    { date: "14 Aug", label: "4.0.0 Quattro", note: "New desktop shell" },
+    { date: "4 Nov", label: "4.5.0 Quattro RS", note: "Latest stable" },
+    { date: "27 Nov", label: "4.6.0 RC1", note: "First candidate" },
+    { date: "2 Dec", label: "4.6.0 RC3", note: "Announced, not final" },
+  ]}
+/>
+
+## 4.5 adds a floating desktop and installs on Macs
+
+The [4.5 announcement](https://omarchy.org/news/2026/11/omarchy-4-5/) counts over 740 merged pull requests from more than 180 contributors in twelve weeks. First up: `Super + L` now cycles a workspace between tiling, scrolling and floating. Floating windows get titlebars, plus a dock with pinned apps, running apps and an app grid. The announcement pitches this as an on-ramp for people coming from macOS or Windows who are not ready to go all-in on tiling.
+
+Macs got a native installer. It puts Omarchy next to macOS on M1, M2, M3 and Neo machines, with no USB stick. You can download the app or use Homebrew:
+
+```bash
+brew install omacom/mac/omarchy
+```
+
+The [Mac guide](https://github.com/omacom/omarchy/blob/quattro/manual/44-mac-support.md) asks for macOS 15 Sequoia or later, an administrator account and a backup. M4 and newer are not supported yet.
+
+<Figure
+  src="/posts/omarchy-4-5-quattro-rs-and-4-6/macbook-neo.webp"
+  alt="An open MacBook Neo on a wooden table, showing the Wikipedia home page in macOS"
+  caption="A MacBook Neo in an Apple Store, March 2026, running macOS. It is one of the Macs the Omarchy installer supports. Resized and converted."
+  credit="Banana2026, Wikimedia Commons, CC0"
+  creditHref="https://commons.wikimedia.org/wiki/File:MacBook_Neo_in_Apple_Store.jpg"
+  license="CC0 1.0"
+  licenseHref="https://creativecommons.org/publicdomain/zero/1.0/"
+  width={1400}
+  height={1050}
+/>
+
+4.5 also shipped the first ARM ISO, with preliminary support for NVIDIA's DGX Spark and RTX Spark laptops. The system now speaks 50 languages, with input methods for Japanese, Korean, Simplified Chinese, Taiwanese Zhuyin and Hong Kong Cangjie. And hotel Wi-Fi login pages are finally detected, with an Open Captive Portal button in the network panel.
+
+## 4.5 swaps apps and moves your hotkeys
+
+New apps include Hype (slides from Markdown), Signed (sign PDFs), Disktree (what is eating the disk), Monologue (camera recording), Gliff (remote desktop over SSH) and the Elsewhen world clock. New installs drop OBS Studio, Kdenlive and Lazydocker. Existing machines keep them.
+
+Superwhisper is the new default for dictation. Know this before you talk to it: it starts in the cloud, with the first 10,000 words free. You can switch to a free model that runs locally.
+
+For people who live with coding agents, the agents panel tracks 23 agents and providers, up from 6, and `Super + ~` drops down a console running your default one. Installs also got faster, by roughly half according to the announcement, because the installer unpacks a prebuilt image.
+
+Muscle memory takes a hit:
+
+| Action | Shortcut in 4.5 |
+| --- | --- |
+| Calculator | `Super + Shift + Q` |
+| Activity | `Super + Shift + T` |
+| Themes | `Super + Ctrl + T` |
+| Network | `Super + Ctrl + N` |
+| Backgrounds | `Super + Ctrl + W` |
+
+`Super + Q`, `Super + A` and `Super + M` are new defaults too, so check them against your own bindings. The boot menu now waits one second instead of about six. Tap the down arrow during startup if you need it.
+
+Among the fixes: unplugging a monitor no longer crashes Hyprland, and SSH setup no longer leaves password logins open when no key gets added.
+
+## The 4.6 candidate runs agents on local models
+
+The [4.6 announcement](https://omarchy.org/news/2026/12/omarchy-4-6/) reports over 1,000 merged pull requests in four weeks. Its headline feature: open the agents panel with `Super + Ctrl + X`, hit `+`, and Omarchy lists open models that fit your machine, with one recommended. It downloads and starts from the same screen.
+
+Omarchy recommends Thinking Machines' Inkling 2 Mini on most machines, from a 32 GB laptop with AMD or Intel graphics up to a 64 GB RTX Spark. Machines with 128 GB are pointed at Qwen3.8 Flash Next. A model on one box can also be shared with your other Omarchy machines over Tailscale.
+
+<Diagram
+  caption="An illustration of the sharing setup the announcement describes, not a measurement."
+  height={280}
+  nodes={[
+    { id: "a", label: "Agent on the\nbig machine", x: 14, y: 24, tone: "leaf" },
+    { id: "l", label: "Agent on another\nmachine", x: 14, y: 78, tone: "blush" },
+    { id: "m", label: "Local model", x: 76, y: 51, tone: "pine" },
+  ]}
+  edges={[
+    { from: "a", to: "m", kind: "both", label: "on device" },
+    { from: "l", to: "m", kind: "both", label: "Tailscale" },
+  ]}
+/>
+
+The same machinery powers Fantasi, which makes images, video clips and songs on your own hardware, and Flowtunes, which generates endless music. Memory decides what you get: picture models start at 12 GiB, and the video model needs 25 GiB, so it is meant for 64 GB machines.
+
+<Figure
+  src="/posts/omarchy-4-5-quattro-rs-and-4-6/dgx-spark.webp"
+  alt="An NVIDIA DGX Spark, a small flat box with a metal foam front, on a wooden table"
+  caption="An NVIDIA DGX Spark, photographed in May 2026. The 4.6 announcement says it runs the full Omarchy desktop. Resized and converted."
+  credit="Daniel Lu (dllu), Wikimedia Commons"
+  creditHref="https://commons.wikimedia.org/wiki/File:Nvidia_DGX_Spark_oblique_view_dllu.jpg"
+  license="CC BY-SA 4.0"
+  licenseHref="https://creativecommons.org/licenses/by-sa/4.0/"
+  width={1400}
+  height={864}
+/>
+
+On RTX Spark, "full and official support" covers two laptops: the ASUS ProArt P14 and the Dell XPS 16 Creator Edition. There is also a Snapdragon ISO, with the ASUS Zenbook A14 and A16 as the best-supported machines.
+
+## 4.6 also brings Fortnite, Secure Boot and Folio
+
+Fortnite is now compatible, through Epic's native Linux launcher under `Install > Gaming`. The announcement credits a new bootloader: new UEFI installs use systemd-boot, which makes Secure Boot possible.
+
+It is opt-in, for x86 machines with a TPM 2.0 chip. For now you also have to clear the Secure Boot keys in your BIOS once, then run `sudo omarchy-boot-secure enable`.
+
+<Flow
+  caption="Turning on Secure Boot on an existing install, shortened from the security guide. Read the full guide first."
+  steps={[
+    { label: "Switch bootloader", note: "Update > Secure Bootloader, two good boots" },
+    { label: "Install tool, check", note: "Add the Secure Boot tool and run its check" },
+    { label: "Clear BIOS keys", note: "One time, to reach Setup Mode" },
+    { label: "Enable and reboot", note: "Run the enable command, then verify" },
+  ]}
+/>
+
+Mind the limits. The announcement says the bootloader switch is one-way and removes the snapshots taken before it. The [security guide](https://github.com/omacom/omarchy/blob/quattro/manual/48-security.md) adds that it can drop other systems from the boot menu, and that your firmware needs IOMMU switched on. Hibernation is unavailable with Secure Boot on, unsigned DKMS drivers will not load, and Intel Macs and ARM are out. Dual booting Windows with BitLocker? Suspend it before touching any keys.
+
+Then there are the everyday changes:
+
+- Folio, a new file manager, replaces Nautilus on every install, existing ones included.
+- Omaview replaces the imv and mpv viewers.
+- New installs get Google Chrome instead of Chromium, and Plain for config files.
+- The dock works on tiled workspaces, and every floating window gets a titlebar.
+- The display panel is rebuilt and remembers settings per physical monitor. Anything in `~/.config/hypr/monitors.lua` moves into it automatically.
+- Touchpad gestures are on by default, and Papers replaces Evince (no PostScript or DVI).
+- `Super + P` is gone, and `Super + L` now goes tiling, floating, then scrolling.
+- New installs are always encrypted, with optional passwordless login for unattended machines.
+
+On speed, the project reports the worst frame stall under memory pressure falling from about 160 ms to 17 ms, and a 2.51 second install on fast hardware. You can also press Space on the ISO's welcome screen to try the desktop without touching your disks.
+
+## How to get it or upgrade
+
+| You have | Do this |
+| --- | --- |
+| Omarchy 4.x | `Update > Omarchy` |
+| Omarchy 3.x | `Update > Omarchy`, then `Update > Omarchy to Quattro` |
+| A new x86 PC | 4.5.0 ISO from [omarchy.org](https://omarchy.org/) |
+| A DGX Spark or RTX Spark | 4.5.0 ARM ISO, where support is preliminary |
+| A Snapdragon laptop | The Snapdragon ISO, so 4.6 RC for now |
+| An M1, M2, M3 or Neo Mac | The Mac installer, from macOS |
+| A wish to test 4.6 | `Update > Channel > RC`, then `Update > Omarchy` |
+
+The 3.x path comes from the 4.0.0 release notes. Use Omarchy's updater, not `pacman -Syu`: the [update docs](https://github.com/omacom/omarchy/blob/quattro/manual/30-updates.md) say a direct upgrade skips the snapshot and migrations, so Omarchy stops it.
+
+For a fresh install, write the ISO to a USB stick and [turn off Secure Boot and/or TPM](https://github.com/omacom/omarchy/blob/quattro/manual/02-getting-started.md) in the BIOS. A full-disk install wipes the drive. To keep Windows, use the free-space option and [turn BitLocker off first](https://github.com/omacom/omarchy/blob/quattro/manual/50-dual-boot-install.md). Checksums and signatures sit beside the downloads.
+
+## Caveats before you press update
+
+4.6 first. The [rc3 notes](https://github.com/omacom/omarchy/releases/tag/v4.6.0-rc3) say to expect bugs and to use a test machine, or have a backup or a snapshot you know how to roll back to. They also list an OEM ISO that erases the machine's only internal disk without asking, so do not grab that one by mistake.
+
+Snapshots are taken on every update, but [a restore does not cover `/home`](https://github.com/omacom/omarchy/blob/quattro/manual/47-system-snapshots.md). It rolls back the system, not your files or your `~/.config`.
+
+If you ran the older Omarchy Mac, there is no in-place upgrade: back up, remove it, install fresh. On Apple Silicon there is no recovery key for the disk password. On Intel Macs, Omarchy has to be the only operating system.
+
+And keep a wired or 2.4 GHz keyboard around. A Bluetooth one cannot type the disk password at boot.
+
+My read: install 4.5.0 on anything you depend on, and try the 4.6 candidate only if local models or Secure Boot are worth some debugging. The [releases page](https://github.com/omacom/omarchy/releases) will show when 4.6.0 loses the "rc".
