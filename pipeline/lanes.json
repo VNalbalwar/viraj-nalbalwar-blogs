@@ -19,6 +19,12 @@
       "minSources": 3,
       "brief": "A news-driven post about something that happened in AI/ML, Linux, cloud or developer tooling in the last 10 days. Say what happened, what it changes for a developer, and what is still unknown. At least two sources from different domains, one of them primary. No claims of personal experience."
     },
+    "roundup": {
+      "words": [2800, 4000],
+      "visuals": [8, 16],
+      "minSources": 12,
+      "brief": "A sourced, details-heavy comparison of several models or products (for example the latest flagship from each major AI lab, with benchmark charts), written only on request and not part of the rotation. Confirm each release from the maker's own page with its date, and state the date you checked that nothing newer replaced it. Every score names who reported it (the lab or an independent evaluator) and how it was run as far as the source says. Charts group by benchmark and never mix setups; leave out a benchmark a lab did not report. Label opinions 'My read:'. No claims of personal experience."
+    },
     "quick": {
       "words": [280, 550],
       "visuals": [1, 3],

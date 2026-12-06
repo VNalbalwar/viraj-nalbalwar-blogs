@@ -1,0 +1,371 @@
+---
+title: "Latest AI models compared: benchmarks, cost and who leads"
+description: "The newest flagship from OpenAI, Anthropic, Google, DeepSeek, Kimi and four more labs on 6 December 2026, with benchmark charts that never mix setups."
+date: "2026-12-06"
+tags: ["ai", "llm", "benchmarks", "models"]
+draft: false
+accent: "sun"
+motif: "chart"
+sources:
+  - title: "Introducing GPT-6.2 Astra and Sol (OpenAI)"
+    url: "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
+  - title: "Model release notes (OpenAI Help Center)"
+    url: "https://help.openai.com/en/articles/9624314-model-release-notes"
+  - title: "Introducing Claude Fable 5.2 and Claude Mythos 5.2 (Anthropic, November 9, 2026)"
+    url: "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+  - title: "Newsroom (Anthropic)"
+    url: "https://www.anthropic.com/news"
+  - title: "Gemini 4 Carbon: our next frontier model (Google, October 28, 2026)"
+    url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/"
+  - title: "Introducing Gemini 4 Neon (Google, November 18, 2026)"
+    url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
+  - title: "Change log (DeepSeek API docs)"
+    url: "https://api-docs.deepseek.com/updates/"
+  - title: "DeepSeek-V4.1-Flash-1017 model card (Hugging Face)"
+    url: "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+  - title: "Introducing Kimi K3.1 Pro (Moonshot AI, October 24, 2026)"
+    url: "https://www.kimi.ai/blog/kimi-k3-1-pro"
+  - title: "Kimi K3.1 Pro model card (Hugging Face)"
+    url: "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+  - title: "Introducing Grok 4.7 (xAI, September 21, 2026)"
+    url: "https://spacexsi.com/news/grok-4-7"
+  - title: "Grok 4.7 developer overview (xAI docs)"
+    url: "https://docs.grok.com/developers/grok-4-7"
+  - title: "qwen4-max (Alibaba Cloud Model Studio docs)"
+    url: "https://www.alibabacloud.com/help/en/model-studio/qwen4-max"
+  - title: "Newly released models (Alibaba Cloud Model Studio docs)"
+    url: "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
+  - title: "Muse Wonder: A Frontier Model For Personal & Professional AI Agents (Meta, October 12, 2026)"
+    url: "https://research.meta.ai/blog/muse-wonder"
+  - title: "Meta releases its first frontier model, Muse Wonder (TechCrunch, secondary)"
+    url: "https://techcrunch.com/2026/10/12/meta-releases-its-first-frontier-model-muse-wonder/"
+  - title: "Introducing Mistral Large 4 (Mistral, October 6, 2026)"
+    url: "https://mistral.ai/news/mistral-large-4/"
+  - title: "Mistral Large 4 is now open weight (Mistral)"
+    url: "https://mistral.ai/news/mistral-large-4-oss/"
+  - title: "Mistral-Large-4-1T-A52B model card (Hugging Face)"
+    url: "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B"
+  - title: "LLM leaderboard (Artificial Analysis)"
+    url: "https://artificialanalysis.ai/leaderboards/models"
+  - title: "Artificial Analysis home page and changelog"
+    url: "https://artificialanalysis.ai/"
+  - title: "Agent Arena Index leaderboard (Arena)"
+    url: "https://arena.ai/leaderboard"
+  - title: "Claude Fable 5.2 on Vals AI"
+    url: "https://vals.ai/models/anthropic_claude-fable-5-2"
+  - title: "GPT-6.2 Astra on Vals AI"
+    url: "https://vals.ai/models/openai_gpt-6.2-astra"
+  - title: "Gemini 4 Neon on Vals AI"
+    url: "https://vals.ai/models/google_gemini-4-neon"
+  - title: "Gemini 4 Carbon on Vals AI"
+    url: "https://vals.ai/models/google_gemini-4-carbon"
+  - title: "Kimi K3.1 Pro on Vals AI"
+    url: "https://vals.ai/models/kimi_kimi-k3.1-pro"
+  - title: "Qwen 4 Max on Vals AI"
+    url: "https://vals.ai/models/alibaba_qwen4-max"
+  - title: "Mistral Large 4 on Vals AI"
+    url: "https://vals.ai/models/mistralai_mistral-large-4-oss"
+  - title: "DeepSeek V4.1 Flash on Vals AI"
+    url: "https://vals.ai/models/deepseek_deepseek-v4.1-flash"
+  - title: "Muse Wonder on Vals AI"
+    url: "https://vals.ai/models/meta_muse-wonder"
+---
+
+On 6 December 2026, the newest flagships are Claude Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon and Neon, and Kimi K3.1 Pro is the strongest open-weight model on the one board that ranks them all. On every independent scoreboard I could read, Fable 5.2 is first, and it is also the most expensive to run. This post lines up nine labs, charts only numbers that share a setup, and marks every opinion as mine.
+
+The ground rules are simple. Each lab's model comes from the lab's own page, with its date. Each score says who reported it and how it was run, as far as the source says. If a lab did not report a benchmark, the chart leaves that lab out. If a number comes from a lab's own table, it sits in a chart labelled as the lab's claim, never beside a number from someone else's run.
+
+## Who counts as "latest" on 6 December 2026
+
+I took the most capable model each lab names on its own pages, then checked the same pages for anything newer. The timeline shows what I found. Two caveats first. Google calls Carbon its strongest model, but Neon came out three weeks later as a middle tier, so both appear. And DeepSeek's newest model is a Flash model: there is no V4.1-Pro page yet.
+
+<Timeline
+  caption="Release dates as each lab's own page or docs list them. OpenAI's launch page shows no date; 17 November comes from its help-center release note. Mistral's weights date comes from its news listing."
+  events={[
+    { date: "21 Sep", label: "Grok 4.7", note: "xAI" },
+    { date: "6 Oct", label: "Mistral Large 4 (preview)", note: "Weights followed on 29 Oct" },
+    { date: "12 Oct", label: "Muse Wonder", note: "Meta" },
+    { date: "17 Oct", label: "DeepSeek-V4.1-Flash-1017" },
+    { date: "24 Oct", label: "Kimi K3.1 Pro", note: "Moonshot AI" },
+    { date: "28 Oct", label: "Gemini 4 Carbon", note: "Neon followed on 18 Nov" },
+    { date: "9 Nov", label: "Claude Fable 5.2", note: "Anthropic" },
+    { date: "16 Nov", label: "Qwen4-Max", note: "Alibaba, per its Model Studio list" },
+    { date: "17 Nov", label: "GPT-6.2 Astra", note: "OpenAI" },
+    { date: "18 Nov", label: "Gemini 4 Neon" },
+  ]}
+/>
+
+Here is what I checked for each lab on 6 December, so you can see how far "nothing newer" goes.
+
+- **OpenAI:** the newest help-center entry I could read is dated 24 November and covers [healthcare configurations](https://help.openai.com/en/articles/9624314-model-release-notes), not a model. The [GPT-6.2 launch](https://openai.com/index/introducing-gpt-6-2-astra-sol/) is the latest flagship.
+- **Anthropic:** the [newsroom](https://www.anthropic.com/news) lists joint statements on cryptography on 2 and 5 December and nothing model-related after 9 November.
+- **Google:** the blog's Gemini listing did not render when I fetched it, so I relied on the Gemini 4 posts and their links. The newest dated Gemini entry I could confirm is from 23 November. I cannot rule out a newer Google release.
+- **DeepSeek:** the [change log](https://api-docs.deepseek.com/updates/) has one entry after the 17 October model, dated 13 November, and it adds API features, not a model.
+- **Moonshot:** the company's blog index still lists Kimi K3.1 Pro as its newest entry.
+- **xAI:** the newest Grok page I could read is the 21 September announcement. The docs release notes run to November but name no new model. Grok 5 appears on none of them.
+- **Alibaba:** the Model Studio list is newest first. Its top entry is `qwen4-35b-a3b` on 4 December, which the docs call the open-source version of the latest flagship series. I could read only the first part of that long page.
+- **Meta:** Muse Ember, a smaller model, followed Wonder on 9 November. I found no newer Muse model.
+- **Mistral:** the newest news item I could read is from 3 December and is not a Large model.
+
+The next table is what each lab's pages say about the model itself. "Not stated" means the pages I read do not say.
+
+| Lab | Model | List price per million tokens (in / out) | Context | Weights |
+| --- | --- | --- | --- | --- |
+| OpenAI | GPT-6.2 Astra | $8 / $40 | Not stated | Not stated |
+| Anthropic | Claude Fable 5.2 | $8 / $40 | Not stated | Not stated |
+| Google | Gemini 4 Carbon | $2 / $10 introductory, $4 / $20 after | Not stated | Not stated |
+| Google | Gemini 4 Neon | $3 / $15 | 1M tokens | Not stated |
+| DeepSeek | V4.1-Flash-1017 | Not found | 1M tokens | Open, MIT licence |
+| Moonshot AI | Kimi K3.1 Pro | Not stated | 1,048,576 tokens | Open, its own licence |
+| xAI | Grok 4.7 | $2 / $6 | 500,000 tokens | Not stated |
+| Alibaba | Qwen4-Max | $1.50 / $4.50 (Singapore) | 1M tokens | Not stated |
+| Meta | Muse Wonder | $4 / $20 (TechCrunch only) | Not stated | Not stated |
+| Mistral | Mistral Large 4 | $0.70 / $2.10 | 1M tokens | Open, modified MIT |
+
+Prices and context come from the pages linked in Sources: OpenAI's launch page, Anthropic's announcement, Google's two posts, the Grok docs, Alibaba's Model Studio doc, Mistral's weights post and the Hugging Face cards. Meta's own page gives no Wonder price. TechCrunch reports $4 and $20, so treat that row as secondary.
+
+<Bars
+  caption="List price per million output tokens, in US dollars, from each lab's page. Carbon's price is the introductory one. Qwen4-Max is the Singapore price. Meta's figure is TechCrunch's, not Meta's. DeepSeek and Kimi are missing because I found no price on the pages I read."
+  unit="USD"
+  highlight={0}
+  items={[
+    { label: "Claude Fable 5.2", value: 40 },
+    { label: "GPT-6.2 Astra", value: 40 },
+    { label: "Muse Wonder", value: 20, note: "secondary source" },
+    { label: "Gemini 4 Neon", value: 15 },
+    { label: "Gemini 4 Carbon", value: 10, note: "introductory; $20 after" },
+    { label: "Grok 4.7", value: 6 },
+    { label: "Qwen4-Max", value: 4.5 },
+    { label: "Mistral Large 4", value: 2.1 },
+  ]}
+/>
+
+## Independent scoreboards: Fable 5.2 leads, and it costs the most per task
+
+Artificial Analysis says it measures its evaluations itself. Its Intelligence Index v5.0.2 combines nine tests, including AA-Briefcase, AutomationBench-AA, Terminal-Bench 4.1, FrontierCode-AA 2.0, HLE-Diamond and Terminal-Bench-Science 0.1, according to the [site's home page](https://artificialanalysis.ai/). The methodology changed on 24 November. That matters when you read launch posts: Google's posts quote earlier versions of the index, such as 59 for Carbon at launch and 61 for Neon, so the numbers below differ from Google's.
+
+The [leaderboard](https://artificialanalysis.ai/leaderboards/models) lists every model with a reasoning effort in its name. All rows below are from that one page and one index version.
+
+<Bars
+  caption="Artificial Analysis Intelligence Index v5.0.2, read on 6 December 2026. Reasoning effort is the one in each row's name; Kimi K3.1 Pro and Qwen4 Max show none. Meta lists Muse Wonder Full for Muse Code subscribers."
+  highlight={0}
+  items={[
+    { label: "Claude Fable 5.2", value: 65, note: "Max" },
+    { label: "GPT-6.2 Astra", value: 62, note: "Max" },
+    { label: "Gemini 4 Neon", value: 62, note: "Xhigh" },
+    { label: "Gemini 4 Carbon", value: 60, note: "High" },
+    { label: "Muse Wonder Full", value: 50, note: "Max" },
+    { label: "Kimi K3.1 Pro", value: 47, note: "open weights" },
+    { label: "Muse Wonder", value: 44, note: "Max" },
+    { label: "Qwen4 Max", value: 43 },
+    { label: "Grok 4.7", value: 35, note: "Xhigh" },
+    { label: "DeepSeek V4.1 Flash 1017", value: 32, note: "Max" },
+    { label: "Mistral Large 4", value: 26, note: "High; open weights" },
+  ]}
+/>
+
+The same page shows what each model cost to run. Fable 5.2 at Max effort cost $26.54 per task and took 41.6 minutes. GPT-6.2 Astra at Max cost $4.00 and took 17.8 minutes. The page's own FAQ says Kimi K3.1 Pro is the top open-weights model at 47.
+
+<Bars
+  caption="Cost per task in US dollars on the same Artificial Analysis run (v5.0.2, 6 December 2026). The index score for each model is in its note. Muse Wonder Full has no cost listed."
+  unit="USD"
+  highlight={0}
+  items={[
+    { label: "Claude Fable 5.2", value: 26.54, note: "score 65" },
+    { label: "Grok 4.7", value: 7.77, note: "score 35" },
+    { label: "Gemini 4 Carbon", value: 7.76, note: "score 60" },
+    { label: "Muse Wonder", value: 6.95, note: "score 44" },
+    { label: "Gemini 4 Neon", value: 6.44, note: "score 62" },
+    { label: "GPT-6.2 Astra", value: 4.0, note: "score 62" },
+    { label: "Kimi K3.1 Pro", value: 3.68, note: "score 47" },
+    { label: "Qwen4 Max", value: 3.27, note: "score 43" },
+    { label: "Mistral Large 4", value: 2.06, note: "score 26" },
+    { label: "DeepSeek V4.1 Flash 1017", value: 0.6, note: "score 32" },
+  ]}
+/>
+
+Two details change how to read those bars. First, effort settings differ by lab, and they move the score: the page's FAQ puts Fable 5.2 at Xhigh effort at 62, level with GPT-6.2 Astra at Max and Gemini 4 Neon at Xhigh, so Fable's three-point lead exists only at its top setting. Second, time matters as well as dollars. Per task, the page lists 26.6 minutes for Neon, 36.9 for Carbon, 38.6 for Kimi K3.1 Pro and 12.6 for DeepSeek V4.1 Flash 1017, against 41.6 for Fable and 17.8 for Astra. A model that thinks for forty minutes per task is a different product from one that answers in thirteen, whatever the index says.
+
+Arena's Agent Arena Index is a different kind of board. Arena describes it as powered by real people doing real work. The table lists the top 15 and I show only the models this post covers, so the ranks have gaps: Claude Opus 5.5 at Max (1,348) is second, for example.
+
+| Model (effort) | Index | Cost per task | Time per task | Rank |
+| --- | --- | --- | --- | --- |
+| Claude Fable 5.2 (Max) | 1,435 | $18.12 | 36.5 min | 1 |
+| Gemini 4 Neon (xHigh) | 1,314 | $2.84 | 12.2 min | 3 |
+| Gemini 4 Carbon (High) | 1,305 | $2.83 | 18.2 min | 4 |
+| GPT-6 Astra (Max) | 1,282 | $7.51 | 14.1 min | 5 |
+| GPT-6.2 Astra (Max) | 1,236 | $4.90 | 15.2 min | 11 |
+
+Source: [Arena's leaderboard](https://arena.ai/leaderboard). The table has no version or as-of date of its own; the index was introduced on 18 November. Grok 4.7, DeepSeek, Muse Wonder, Kimi, Qwen4 Max and Mistral Large 4 are not in the top 15, so I have no score for them here.
+
+## Same benchmark, same evaluator: Vals AI on coding and agents
+
+Vals AI runs each model with settings its own page states. These charts use the figures in each model page's header, read on 6 December. They differ slightly from the figures in some pages' launch notes, which cite an earlier Vals Index v2.2; Fable 5.2's note says 71.31% against 70.06% on the page. I use the page figures throughout.
+
+Two gaps in the data. DeepSeek's Vals page tests the 10 September V4.1-Flash, not the 17 October update, and shows no Vals Index. I found no Grok 4.7 page on Vals.
+
+<Bars
+  caption="Vals Index on each Vals AI model page, 6 December 2026. Margins of error are about 1.2 points for the top four. Effort: Fable 5.2 high, Neon xhigh, Carbon high, Astra max, Muse Wonder max, Qwen4 Max xhigh, Kimi K3.1 Pro max, Mistral Large 4 high. DeepSeek is missing because its page shows no Vals Index."
+  unit="%"
+  highlight={0}
+  items={[
+    { label: "Claude Fable 5.2", value: 70.06 },
+    { label: "Gemini 4 Neon", value: 69.23 },
+    { label: "Gemini 4 Carbon", value: 68.83 },
+    { label: "GPT-6.2 Astra", value: 66.36 },
+    { label: "Muse Wonder", value: 62.92 },
+    { label: "Qwen4 Max", value: 61.66 },
+    { label: "Kimi K3.1 Pro", value: 60.88 },
+    { label: "Mistral Large 4", value: 54.35 },
+  ]}
+/>
+
+Terminal-Bench 4.0 is the benchmark where the open-weight Kimi model looks closest to the closed leaders. Each score has a margin of error of roughly five points on its page.
+
+<Bars
+  caption="Terminal-Bench 4.0 as run by Vals AI (one evaluator, margins of error about 4 to 6 points). Effort: Fable 5.2 high, Kimi max, Astra max, Carbon high, Neon xhigh, Muse Wonder max, Qwen4 Max xhigh, Mistral high. The DeepSeek bar is the 10 September V4.1 Flash, not the 1017 update. Grok 4.7 is not on Vals."
+  unit="%"
+  highlight={0}
+  items={[
+    { label: "Claude Fable 5.2", value: 65.15 },
+    { label: "Kimi K3.1 Pro", value: 63.64 },
+    { label: "GPT-6.2 Astra", value: 63.13 },
+    { label: "Gemini 4 Carbon", value: 63.13 },
+    { label: "Gemini 4 Neon", value: 61.62 },
+    { label: "Muse Wonder", value: 49.49 },
+    { label: "Qwen4 Max", value: 48.48 },
+    { label: "Mistral Large 4", value: 26.26 },
+    { label: "DeepSeek V4.1 Flash (10 Sep)", value: 19.7 },
+  ]}
+/>
+
+<Bars
+  caption="Vibe Code Bench v1.1.1 as run by Vals AI, same effort settings as above. The DeepSeek bar is the 10 September V4.1 Flash. Grok 4.7 is not on Vals."
+  unit="%"
+  highlight={0}
+  items={[
+    { label: "Claude Fable 5.2", value: 83.52 },
+    { label: "Gemini 4 Neon", value: 80.23 },
+    { label: "GPT-6.2 Astra", value: 78.57 },
+    { label: "Gemini 4 Carbon", value: 75.77 },
+    { label: "Qwen4 Max", value: 74.05 },
+    { label: "Kimi K3.1 Pro", value: 71.46 },
+    { label: "DeepSeek V4.1 Flash (10 Sep)", value: 67.42 },
+    { label: "Muse Wonder", value: 67.09 },
+    { label: "Mistral Large 4", value: 63.74 },
+  ]}
+/>
+
+## What the labs report about themselves
+
+Anthropic's [announcement](https://www.anthropic.com/claude-fable-and-mythos-5-2) has the only table I found that puts a flagship beside both OpenAI and Google models in one set of columns. These are Anthropic's own runs. The page says scores for Anthropic's models are with safeguards on, and that every score is at each model's highest available effort unless noted. Its methodology sits in a system card I did not read. The rival columns are GPT-6 Astra and Gemini 4 Carbon, not GPT-6.2 Astra or Neon, so this is not a head-to-head between today's newest models. I chart five of its benchmarks. Where Anthropic printed a dash for a rival, that rival is missing from the chart.
+
+<Bars
+  caption="FrontierCode 2.0, reported by Anthropic. Fable 5.2 at Xhigh effort, Gemini 4 Carbon at Medium effort, others at highest available effort. Anthropic's claim, not an independent run."
+  unit="%"
+  highlight={0}
+  items={[
+    { label: "Claude Fable 5.2", value: 49.1, note: "Xhigh" },
+    { label: "Claude Opus 5.5", value: 45.5 },
+    { label: "GPT-6 Astra", value: 42.8 },
+    { label: "Gemini 4 Carbon", value: 41.1, note: "Medium" },
+  ]}
+/>
+
+<Bars
+  caption="AutomationBench, reported by Anthropic at each model's highest available effort. Anthropic's claim, not an independent run. Carbon is ahead of Fable 5.2 here."
+  unit="%"
+  highlight={0}
+  items={[
+    { label: "Gemini 4 Carbon", value: 53.9 },
+    { label: "Claude Fable 5.2", value: 51.4 },
+    { label: "Claude Opus 5.5", value: 42.5 },
+    { label: "GPT-6 Astra", value: 41.4 },
+  ]}
+/>
+
+<Bars
+  caption="Terminal-Bench-Science 0.1, reported by Anthropic at highest available effort. Mythos 5.2, the restricted version of the same model, scores 75.3% in the table. Anthropic's claim, not an independent run."
+  unit="%"
+  highlight={0}
+  items={[
+    { label: "Claude Fable 5.2", value: 74.6 },
+    { label: "GPT-6 Astra", value: 68.1 },
+    { label: "Gemini 4 Carbon", value: 64.8 },
+    { label: "Claude Opus 5.5", value: 58.7 },
+  ]}
+/>
+
+<Bars
+  caption="Humanity's Last Exam with tools, reported by Anthropic at highest available effort. Anthropic printed no Carbon score, so Carbon is absent. Anthropic's claim, not an independent run."
+  unit="%"
+  highlight={0}
+  items={[
+    { label: "Claude Fable 5.2", value: 74.2 },
+    { label: "Claude Opus 5.5", value: 67.7 },
+    { label: "GPT-6 Astra", value: 57.2 },
+  ]}
+/>
+
+<Bars
+  caption="Chartography without tools, reported by Anthropic at highest available effort. Anthropic's claim, not an independent run. The gap from first to third is 2.4 points."
+  unit="%"
+  highlight={0}
+  items={[
+    { label: "Claude Fable 5.2", value: 73.4 },
+    { label: "Gemini 4 Carbon", value: 72.5 },
+    { label: "GPT-6 Astra", value: 71.0 },
+    { label: "Claude Opus 5.5", value: 64.4 },
+  ]}
+/>
+
+OpenAI's [GPT-6.2 page](https://openai.com/index/introducing-gpt-6-2-astra-sol/) mostly shows its results as charts, so the text gives few absolute numbers. It says Astra scores 5.2 points above GPT-6 Astra on Agents' Last Exam at under a third of the cost, and 5.5 points above Fable 5.2 at about 5% of the cost, and adds that the Fable 5.2 leaderboard result leaves out nine tasks that used a fallback model. On AA-3D, a human-voted board run by Artificial Analysis, the page says Astra leads with 1,318 Elo, ahead of Fable 5.2 at 1,271 and GPT-6.2 Sol at 1,259.
+
+A footnote on that page shows how setups move numbers. OpenAI's Terminal-Bench-Science 0.1 comparison uses Artificial Analysis's score for Fable 5.2 in the mini-swe-agent harness, and the footnote notes that Anthropic reported 74.6% at max reasoning in Claude Code. The Fable 5.2 bar above is Anthropic's number, so it is not comparable to OpenAI's chart.
+
+The self-reported Terminal-Bench 4.0 numbers show the same effect. I list them in a table instead of a chart, because the harnesses differ or are not stated.
+
+| Model | Lab-reported | Setup the lab states | Vals AI run |
+| --- | --- | --- | --- |
+| Kimi K3.1 Pro | 65.7 | Moonshot, reasoning effort max, Claude Code harness | 63.64% |
+| Mistral Large 4 | 41% | Mistral; harness not stated on the page | 26.26% |
+| DeepSeek V4.1-Flash-1017 | 42.3 | DeepSeek, Claude Code harness | 19.70% (10 Sep model) |
+| Grok 4.7 (xHigh) | 37.6% | xAI; who ran it is not stated | Not on Vals |
+
+Sources: [Moonshot's model card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro), [Mistral's weights post](https://mistral.ai/news/mistral-large-4-oss/), [DeepSeek's card](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017), [xAI's announcement](https://spacexsi.com/news/grok-4-7) and the Vals pages. Kimi's self-reported number is close to Vals's. Mistral's is 14.7 points above Vals's, and its page does not name a harness. The DeepSeek comparison is across two model versions, so it proves nothing about either.
+
+## Lab by lab: what each page gives you and what it leaves out
+
+**OpenAI, GPT-6.2 Astra.** Astra is described as the model for the hardest projects, and Sol as the efficient everyday one. The API price is $8 input, $0.40 cached input and $40 output per million tokens, which OpenAI says is 20% below GPT-6 Astra. Most benchmark values are in charts I cannot read as text, so the evidence here is Artificial Analysis, Vals and Arena. On Arena it sits below the older GPT-6 Astra (1,236 against 1,282).
+
+**Anthropic, Claude Fable 5.2.** Anthropic says Fable and Mythos 5.2 are the same underlying model, with Mythos having fewer cyber and bio safeguards and reaching only vetted organisations. Fable is generally available on all platforms and costs $8 and $40. For most coding and knowledge work, Anthropic itself recommends starting with Opus 5.5, then moving up to Fable or Mythos for the most ambitious work.
+
+**Google, Gemini 4 Carbon and Neon.** Google's posts show their benchmark tables as images, so I use only numbers stated in text. Google says Neon reached 61 on the Artificial Analysis index at xhigh, #3 overall at that time, 1,336 on Arena's agent index (#2), and 70.9% on the Vals Index (#2). Those figures use earlier versions of the boards than the ones I charted. Carbon launched to a subset of cyber defenders first. Its introductory price is $2 and $10, rising to $4 and $20.
+
+**DeepSeek, V4.1-Flash-1017.** DeepSeek's 10 September page says tests by several parties put V4.1-Flash ahead of V4-Pro, and that V4-Pro requests are routed to V4.1-Flash until V4.1-Pro launches. So the newest and strongest DeepSeek model is a Flash model. The weights are MIT-licensed. The Hugging Face card lists 763B parameters, while the 10 September page says a 552B mixture-of-experts model, and the card does not reconcile the two. The card compares against older rivals: on DeepSWE v1.1 it reports 77.0 against 74.0 for Opus 5 and 73.0 for GPT-5.6 Sol, and on HLE without tools 42.6 against 56.3 for Opus 5.
+
+**Moonshot, Kimi K3.1 Pro.** The model has 2.8 trillion parameters with 104 billion active, per the Hugging Face card, and a 1M-token context. Moonshot's blog calls it its most capable open-weight 3T-class model. Its table runs at max effort and uses the Claude Code harness for Terminal-Bench 4.0, but for the rivals it takes the maximum values it found in blog posts or on leaderboards, and those rivals are Fable 5.1, GPT-6 Astra and Opus 5.5. That table is a claim about mixed setups, so I do not chart it. The page states no price.
+
+**xAI, Grok 4.7.** xAI's announcement, now hosted on spacexsi.com, calls it the company's most powerful model for coding and knowledge work, at $2 and $6 with a 500,000-token context. Its table compares Grok 4.7 at xHigh with Grok 4.6, GPT-5.6 Sol and Fable 5.1: for example 46.3% on CursorBench 4.0 against 51.8% for Fable 5.1, and 71.0% on DeepSWE v1.1 (marked high effort) against 72.7% for GPT-5.6 Sol. The page does not say who ran the benchmarks. Artificial Analysis scores it 35.
+
+**Alibaba, Qwen4-Max.** The [Model Studio doc](https://www.alibabacloud.com/help/en/model-studio/qwen4-max), last updated 2 December, gives a 1M-token context and $1.50 and $4.50 per million tokens in Singapore. Qwen's own launch post loaded only its title when I fetched it. A community article hosted on Alibaba Cloud quotes benchmark numbers, but it is not Alibaba's own page, so I use none of them. The independent boards give Qwen4 Max 43 on Artificial Analysis and 61.66% on the Vals Index.
+
+**Meta, Muse Wonder.** Meta calls Wonder and Wonder Full its most capable models. Wonder is on the Meta Model API and Wonder Full is for Muse Code subscribers; TechCrunch adds that Wonder Full will not be served through the API. Every benchmark table on Meta's page is an image and the page names no rival models in text, so I have only the independent boards: 44 for Wonder and 50 for Wonder Full on Artificial Analysis, and 62.92% on the Vals Index, where its weights are listed as private.
+
+**Mistral, Large 4.** It has 1.05 trillion parameters with 52 billion active and a 1M-token context. Mistral says the released weights are an improved version of the October preview. Its licence needs a separate commercial agreement for anyone selling the model as a service. The Hugging Face card says an Artificial Analysis index of 26 is the highest among western open-weight models. That sentence is Mistral's, and it is the lowest score on the Artificial Analysis chart above.
+
+---
+
+## My read: where the gaps are real and where they are noise
+
+My read: Fable 5.2 is the strongest model on the independent boards, but the lead is thinner than it looks. On Artificial Analysis, Fable at Max (65) beats GPT-6.2 Astra and Gemini 4 Neon (both 62) by three points, while costing $26.54 a task against $4.00 for Astra and $6.44 for Neon. Against Astra that is a cost 6.6 times higher for three points, which is a trade, not a verdict.
+
+My read: the top of the Vals Terminal-Bench 4.0 chart is a tie. Fable at 65.15%, Kimi at 63.64% and Astra and Carbon at 63.13% sit inside margins of error of about five points, so the order among them says little. The open-weight gap depends on the test: 18 points on the Artificial Analysis index (Kimi 47, Fable 65), but under two points on Terminal-Bench 4.0 at Vals.
+
+My read: the labs' own tables are marketing documents first. Anthropic, Moonshot, xAI and DeepSeek each compare against rivals' earlier models, so none of them tells you which of today's models wins. Treat each as "this lab's best case against last month's competitors" and rely on the independent boards for the order.
+
+My read: newer does not always mean preferred. On Arena's agent board, GPT-6.2 Astra (1,236, rank 11) sits below GPT-6 Astra (1,282, rank 5). That is one board with a method I have not read, so it is a flag, not a finding.
+
+My read: the cheap models are the interesting ones for most developers. DeepSeek V4.1 Flash 1017 scores 32 against Fable's 65, about half, for $0.60 a task against $26.54, about 44 times less. Whether half the score is enough depends on the task. For high-volume work that tolerates errors, it might be. For one-shot hard problems, it is not.
+
+Two things would change this picture soon. DeepSeek's own page says V4-Pro requests go to V4.1-Flash until V4.1-Pro launches, so a Pro release is the next one to watch. And My read: Google's Neon and Carbon are within two points of each other on the Vals and Artificial Analysis indexes, so a method change like the 24 November one could reorder them.

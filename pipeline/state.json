@@ -1,5 +1,5 @@
 {
-  "cursor": 4,
+  "cursor": 5,
   "covered": [
     {
       "slug": "jensen-huang-nvidia-ceo-resigned-reinstated",
@@ -20,6 +20,11 @@
       "slug": "omarchy-4-5-quattro-rs-and-4-6",
       "lane": "explainer",
       "date": "2026-12-03"
+    },
+    {
+      "slug": "latest-ai-models-compared-benchmarks-december-2026",
+      "lane": "roundup",
+      "date": "2026-12-06"
     }
   ]
 }
