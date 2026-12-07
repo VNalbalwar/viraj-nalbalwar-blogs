@@ -1,5 +1,5 @@
 {
-  "cursor": 5,
+  "cursor": 6,
   "covered": [
     {
       "slug": "jensen-huang-nvidia-ceo-resigned-reinstated",
@@ -25,6 +25,11 @@
       "slug": "latest-ai-models-compared-benchmarks-december-2026",
       "lane": "roundup",
       "date": "2026-12-06"
+    },
+    {
+      "slug": "node-tar-7-security-fixes-need-tar-8",
+      "lane": "quick",
+      "date": "2026-12-07"
     }
   ]
 }
