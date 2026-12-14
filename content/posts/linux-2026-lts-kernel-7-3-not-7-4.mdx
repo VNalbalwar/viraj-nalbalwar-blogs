@@ -1,0 +1,73 @@
+---
+title: "Linux 2026 LTS kernel: the plan is 7.3, not 7.4"
+description: "Greg Kroah-Hartman plans 7.3.y as this year's long-term kernel, not 7.4. Linus says 7.4 is still on track for just before Christmas."
+date: "2026-12-14"
+tags: ["linux", "kernel", "lts"]
+draft: false
+accent: "leaf"
+motif: "branch"
+sources:
+  - title: "Linus 7.4-rc1 (Linus Torvalds, kernel mailing list, 1 November 2026)"
+    url: "https://lore.kernel.org/lkml/CAHk-=whOCnAwXz-FMRdQEDJQ+9b2YXh9M=GHgRay0o4cxSmPVg@mail.gmail.com/"
+  - title: "Re: Linus 7.4-rc1 (Greg KH, kernel mailing list, 2 November 2026)"
+    url: "https://lore.kernel.org/lkml/2026110241-yarn-tweak-084d@gregkh/"
+  - title: "Linux 7.4-rc6 (Linus Torvalds, kernel mailing list, 6 December 2026)"
+    url: "https://lore.kernel.org/lkml/gmail-patch-mxcgq4lc.y6dfpf5e8nx5@linux-foundation.org/"
+  - title: "Linux 7.4-rc7 (Linus Torvalds, kernel mailing list, 13 December 2026)"
+    url: "https://lore.kernel.org/lkml/CAHk-=wg+YoaaypJr9FubZPmc2mfMyXKQ3jd1hxu28ZQsH9M5QA@mail.gmail.com/"
+  - title: "Active kernel releases (kernel.org)"
+    url: "https://www.kernel.org/releases.html"
+  - title: "The Linux Kernel Archives (kernel.org front page)"
+    url: "https://www.kernel.org/"
+---
+
+This year's long-term support (LTS) kernel is planned to be Linux 7.3, not the 7.4 that is about to ship. Greg Kroah-Hartman, one of the longterm maintainers listed on kernel.org, said so on the kernel mailing list in early November. The sources below show no change since.
+
+My read: if you pin a kernel for a product, a fleet or a distro, plan around 7.3.y rather than waiting for 7.4.
+
+## What Greg actually said
+
+On 2 November Greg [replied to Linus's 7.4-rc1 announcement](https://lore.kernel.org/lkml/2026110241-yarn-tweak-084d@gregkh/) that he is "planning on 7.3 to be the next LTS kernel". His closing advice was to count on 7.3.y for that, "unless something really crazy comes up".
+
+That is a plan, not a formal designation. I found no later announcement making it official.
+
+<Timeline
+  caption="Dates from the linked mailing-list posts. The 20 December date is the scheduled final release in the output Greg pasted on 2 November, not a promise."
+  events={[
+    { date: "1 Nov", label: "7.4-rc1", note: "Linus calls it a big merge window." },
+    { date: "2 Nov", label: "Greg plans 7.3 as LTS" },
+    { date: "6 Dec", label: "7.4-rc6", note: "Final expected just before Christmas." },
+    { date: "13 Dec", label: "7.4-rc7", note: "Linus: still on track." },
+    { date: "20 Dec", label: "7.4 scheduled", note: "Per the schedule Greg quoted." },
+  ]}
+/>
+
+## Why not 7.4
+
+Linus had noted in rc1 that [part of the big merge window](https://lore.kernel.org/lkml/CAHk-=whOCnAwXz-FMRdQEDJQ+9b2YXh9M=GHgRay0o4cxSmPVg@mail.gmail.com/) may be people expecting 7.4 to be the next LTS. The release is almost 20k commits, against the more common ~15k.
+
+Greg's answer: if people are trying to force things into 7.4 just to make it an LTS, that is the best reason not to make it one. He says this has happened before and the kernel suffered for it.
+
+## Where 7.4 stands
+
+In [rc6](https://lore.kernel.org/lkml/gmail-patch-mxcgq4lc.y6dfpf5e8nx5@linux-foundation.org/) Linus wrote that 7.4 will be released just before Christmas if everything continues normally. In [rc7](https://lore.kernel.org/lkml/CAHk-=wg+YoaaypJr9FubZPmc2mfMyXKQ3jd1hxu28ZQsH9M5QA@mail.gmail.com/) he called it a big rc7 with nothing surprising, mostly drivers, plus some filesystem, core and networking fixes. He said the schedule is still on track.
+
+He also asked maintainers to line up 7.5 pull requests before Christmas, because he expects a leisurely merge window.
+
+## What kernel.org shows
+
+<Figure
+  src="/posts/linux-2026-lts-kernel-7-3-not-7-4/kernel-org-latest-release.webp"
+  alt="The kernel.org front page release table: mainline 7.4-rc6, stable 7.3.8, longterm 6.18.67, 6.12.121, 6.6.164 and 6.1.194, and 5.15.227 and 5.10.276 marked EOL"
+  caption="kernel.org's front page as loaded on 14 December 2026, cropped and converted to WebP. It still lists 7.4-rc6, although rc7 was announced on 13 December. The longterm rows do not include 7.3."
+  credit="The Linux Kernel Organization, Inc., kernel.org"
+  creditHref="https://www.kernel.org/"
+  license="CC BY-SA 4.0"
+  licenseHref="https://creativecommons.org/licenses/by-sa/4.0/"
+  width={650}
+  height={350}
+/>
+
+The [releases page](https://www.kernel.org/releases.html) lists 6.18, 6.12, 6.6 and 6.1 as longterm, with 6.18 and 6.12 projected to end in December 2028. It does not list 7.3 yet; the page is dated 1 December. The front page marks 5.15 and 5.10 as EOL, with their latest releases dated 1 December.
+
+Until 7.3 appears in that table, the LTS label is Greg's plan, not a kernel.org listing, and no end-of-life date has been published for it.

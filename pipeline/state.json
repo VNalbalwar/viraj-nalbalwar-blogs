@@ -1,5 +1,5 @@
 {
-  "cursor": 6,
+  "cursor": 7,
   "covered": [
     {
       "slug": "jensen-huang-nvidia-ceo-resigned-reinstated",
@@ -30,6 +30,11 @@
       "slug": "node-tar-7-security-fixes-need-tar-8",
       "lane": "quick",
       "date": "2026-12-07"
+    },
+    {
+      "slug": "linux-2026-lts-kernel-7-3-not-7-4",
+      "lane": "quick",
+      "date": "2026-12-14"
     }
   ]
 }
