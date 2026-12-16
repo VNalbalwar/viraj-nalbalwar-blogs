@@ -14,6 +14,7 @@ export function Figure({
   creditHref,
   license,
   licenseHref,
+  creditLabel = "Source",
   narrow = false,
   width = 1200,
   height = 675,
@@ -27,6 +28,8 @@ export function Figure({
   license?: string;
   /** The licence's own page. Creative Commons licences ask for this link. */
   licenseHref?: string;
+  /** Word before the credit, for example "Photo" for the author's own pictures. */
+  creditLabel?: string;
   /** For portraits and other tall or square pictures. */
   narrow?: boolean;
   width?: number;
@@ -40,7 +43,7 @@ export function Figure({
       <figcaption className="fig-cap">
         {caption}{" "}
         <span className="fig-credit">
-          Source:{" "}
+          {creditLabel}:{" "}
           {creditHref ? (
             <a href={creditHref} target="_blank" rel="noopener noreferrer">
               {credit}

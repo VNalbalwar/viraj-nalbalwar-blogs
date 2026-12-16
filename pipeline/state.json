@@ -1,5 +1,5 @@
 {
-  "cursor": 7,
+  "cursor": 8,
   "covered": [
     {
       "slug": "jensen-huang-nvidia-ceo-resigned-reinstated",
@@ -35,6 +35,11 @@
       "slug": "linux-2026-lts-kernel-7-3-not-7-4",
       "lane": "quick",
       "date": "2026-12-14"
+    },
+    {
+      "slug": "hipc-2026-day-1-quantum-hpc-arise-tutorials",
+      "lane": "notes",
+      "date": "2026-12-16"
     }
   ]
 }

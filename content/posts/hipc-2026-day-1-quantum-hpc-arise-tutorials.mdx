@@ -1,0 +1,172 @@
+---
+title: "HiPC 2026 day 1: quantum HPC and AI network tutorials"
+description: "What day 1 of HiPC 2026 in Bengaluru looked like: IBM's hands-on quantum HPC tutorial, the ARISE tutorial on AI cluster networks, and the SRS keynote."
+date: "2026-12-16"
+tags: ["hipc", "hpc", "quantum-computing", "conferences"]
+draft: false
+accent: "persimmon"
+motif: "nodes"
+sources:
+  - title: "HiPC 2026 Program at a Glance"
+    url: "https://hipc.org/advance"
+  - title: "HiPC 2026 Accepted Workshops and Tutorials"
+    url: "https://hipc.org/?p=3464"
+  - title: "Quantum HiPC 2026 tutorial page"
+    url: "https://ritajitmajumdar1.github.io/quantum-hipc2026/"
+  - title: "quantum-hipc2026: tutorial repository (GitHub)"
+    url: "https://github.com/ritajitmajumdar1/quantum-hipc2026"
+  - title: "SQD on a quantum-centric supercomputer (tutorial notebook)"
+    url: "https://github.com/ritajitmajumdar1/quantum-hipc2026/blob/main/notebooks/sqd-hpc/SQD-Scale-Demonstration-Tutorial.ipynb"
+  - title: "Surrogate Quantum Optimization for MaxCut (tutorial notebook)"
+    url: "https://github.com/ritajitmajumdar1/quantum-hipc2026/blob/main/notebooks/maxcut-minla-qaoa/hipc_hands_on.ipynb"
+  - title: "Max-Cut QAOA on Non-Hardware-Native Graphs via MinLA Surrogates and Configuration Recovery (Bharati, Earnest-Noble, Majumdar, arXiv)"
+    url: "https://arxiv.org/abs/2611.18002"
+  - title: "Reference Architecture of a Quantum-Centric Supercomputer (Seelam et al., arXiv)"
+    url: "https://arxiv.org/abs/2603.10970"
+  - title: "IBM's plan for the Starling fault-tolerant quantum computer (IBM Newsroom, June 10, 2025)"
+    url: "https://newsroom.ibm.com/2025-06-10-IBM-Sets-the-Course-to-Build-Worlds-First-Large-Scale,-Fault-Tolerant-Quantum-Computer-at-New-IBM-Quantum-Data-Center"
+  - title: "Slurm SPANK plugins for quantum resources (GitHub)"
+    url: "https://github.com/qiskit-community/spank-plugins"
+  - title: "ARISE: AI Research through Infrastructure Simulation and Evaluation (tutorial page)"
+    url: "https://marvellembeddedprocessors.github.io/arise/"
+  - title: "HiPC 2026 Student Research Symposium"
+    url: "https://hipc.org/?p=3453"
+---
+
+Day 1 of HiPC 2026 was all workshops and tutorials, and I spent it in two of them: IBM's quantum HPC tutorial in the morning and ARISE, a tutorial on simulating AI cluster networks, in the afternoon. In the evening, the Student Research Symposium (SRS) keynote.
+
+I'm here because our paper made it into the SRS. That part comes later in the week. This post is just the first day, as it went.
+
+<Figure
+  src="/posts/hipc-2026-day-1-quantum-hpc-arise-tutorials/hipc-banner.webp"
+  alt="HiPC 2026 banner outside the banquet hall at the Radisson Blu, Bengaluru"
+  caption="Day 1, just before 8 AM."
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  narrow
+  width={1000}
+  height={1328}
+/>
+
+## Nine workshops and tutorials on day one
+
+HiPC is the IEEE International Conference on High Performance Computing, and this is its 33rd edition. It runs in person in Bengaluru from 16 to 19 December.
+
+The [programme](https://hipc.org/advance) puts every workshop and tutorial on the opening day, and the [accepted list](https://hipc.org/?p=3464) counts seven workshops and two tutorials. EduHiPC ran all day. ACMS, ROCS, HARVEST-India and the quantum tutorial took the morning slot. AI-SPC, RISCV-HPC, Federated HPC and ARISE took the afternoon.
+
+<Timeline
+  caption="The parts of day 1 I was in, at their scheduled times, from the HiPC programme and the tutorial pages."
+  events={[
+    { date: "9:00 AM", label: "Quantum HPC tutorial", note: "IBM Quantum, until 1 PM" },
+    { date: "2:00 PM", label: "ARISE tutorial starts", note: "Break at 3:30" },
+    { date: "4:00 PM", label: "ARISE hands-on: simulating RoCE" },
+    { date: "6:45 PM", label: "SRS keynote" },
+  ]}
+/>
+
+Both my tutorials were at the Radisson Blu on Outer Ring Road in Marathahalli, in the Victoria banquet hall. I got there before 8, and the hall was still empty at quarter to nine.
+
+## Morning: quantum as a co-processor for HPC
+
+The full title was a mouthful: *Hybrid quantum-classical and quantum-centric supercomputing workflows for combinatorial optimization and quantum simulation*. Four people from IBM Quantum ran it, according to the [tutorial page](https://ritajitmajumdar1.github.io/quantum-hipc2026/): Shesha Raghunathan, Nick Brønn, Aaryav Mishra and Ritajit Majumdar.
+
+Shesha Raghunathan opened with where quantum computing stands. IBM's target is a fault-tolerant machine called Starling by 2029, which its [announcement](https://newsroom.ibm.com/2025-06-10-IBM-Sets-the-Course-to-Build-Worlds-First-Large-Scale,-Fault-Tolerant-Quantum-Computer-at-New-IBM-Quantum-Data-Center) describes as running 100 million quantum operations on 200 logical qubits.
+
+The framing all morning was quantum as a co-processor sitting next to HPC, not a replacement for it. A [reference architecture paper](https://arxiv.org/abs/2603.10970) by Seelam and colleagues lays that out in three phases: quantum machines as offload engines inside existing HPC sites, then quantum and classical systems coupled through better middleware, then systems designed together from the start.
+
+Nick Brønn pushed it further, pitching quantum chemistry as a new way of computing and more than an accelerator. He walked through the software: the Qiskit SDK, a functions catalog, Qiskit addons, and a [Slurm plugin](https://github.com/qiskit-community/spank-plugins) so a cluster scheduler can hand out quantum resources. Then the pattern everything followed: map the problem, optimize the circuit, execute it, post-process the results. He also covered variants of the method used in the first hands-on, including open-loop, closed-loop and distributed versions.
+
+## Chemistry hands-on: 48 qubits and a lot of noisy shots
+
+Aaryav Mishra's session used sample-based quantum diagonalization (SQD). The [chemistry notebook](https://github.com/ritajitmajumdar1/quantum-hipc2026/blob/main/notebooks/sqd-hpc/SQD-Scale-Demonstration-Tutorial.ipynb) goes after the lowest energy of a methane dimer, two methane molecules held together by weak forces, with 16 electrons in 24 orbitals.
+
+The quantum computer does one step of this. A 48-qubit circuit, built with a library called ffsim, gets run through Qiskit Runtime's Sampler to produce bitstrings. Classical code then repairs them, picks batches and solves a smaller version of the problem.
+
+The repair step does a lot of work. In the notebook's saved run, 300,000 shots on IBM's ibm_kingston machine gave only 1.8% with the correct number of electrons. Rather than throwing the rest away, `qiskit-addon-sqd` flips bits back towards plausible configurations.
+
+## Optimization hands-on: fitting a dense graph onto a sparse chip
+
+Ritajit Majumdar's part started from a simple problem: dense graphs don't fit sparse hardware. The task in the [Max-Cut notebook](https://github.com/ritajitmajumdar1/quantum-hipc2026/blob/main/notebooks/maxcut-minla-qaoa/hipc_hands_on.ipynb) is to split the 80 vertices of a graph into two groups so that as many of its 693 edges as possible cross between them.
+
+So you shrink, sample and repair:
+
+1. Reorder the vertices with minimum linear arrangement (MinLA), so connected vertices sit close together.
+2. Keep only the edges within a band of width *k*. The notebook's widest band under its depth budget was *k* = 38, which keeps 601 of the 693 edges.
+3. Pick the two circuit angles classically, with no optimization loop on the quantum computer.
+4. Run once on ibm_kingston: 10,000 shots, about 5 seconds of quantum processor time.
+5. Repair each sample on the full graph by flipping vertices while that improves the cut.
+
+<Figure
+  src="/posts/hipc-2026-day-1-quantum-hpc-arise-tutorials/maxcut-notebook.webp"
+  alt="Tutorial room with a notebook on the screen under the heading Run on ibm_kingston"
+  caption="The Max-Cut notebook on screen, at the step that sends the circuit to ibm_kingston."
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  width={1400}
+  height={836}
+/>
+
+The best raw sample cut 399 edges. After repair it reached 448, which is 99.3% of the best possible 451. The notebook then puts that next to two classical solvers.
+
+<Bars
+  caption="Time to solve the same 80-vertex graph, from the Max-Cut notebook's benchmark table. The workflow's figure is its classical time; the quantum processor adds about 5 seconds."
+  unit="s"
+  highlight={1}
+  items={[
+    { label: "BiqCrunch", value: 33.5, note: "cut 451, the optimum" },
+    { label: "Quantum workflow", value: 83.5, note: "cut 448" },
+    { label: "CPLEX 22.2", value: 4390.1, note: "cut 451" },
+  ]}
+/>
+
+The hybrid workflow is far quicker than CPLEX, a general-purpose solver. BiqCrunch, built specifically for Max-Cut, is quicker still and finds the optimum. The notebook calls its own run a baseline benchmark. The [paper behind it](https://arxiv.org/abs/2611.18002) reports near-optimal cuts across 120 instances on the same machine.
+
+If you want to try either one, both notebooks are in the [tutorial's repository](https://github.com/ritajitmajumdar1/quantum-hipc2026). Take the whole folder, since each notebook reads files sitting next to it. You need Python 3.11 or later, Qiskit 2.2 or later and an IBM Quantum account. The tutorial page suggests qBraid Lab if you'd rather not install anything, and warns that PySCF doesn't install on Windows.
+
+## Afternoon: where AI training meets the network
+
+ARISE stands for *AI Research through Infrastructure Simulation and Evaluation*. Its [tutorial page](https://marvellembeddedprocessors.github.io/arise/) lists four Marvell engineers, Abed Mohammad Kamaluddin, Sriram Vatala, Ramanjeet Singh and Harish, with Rinku Shah from IIIT-Delhi closing it out.
+
+The four parts were simulation tools for AI research, a recap of parallelism and collectives, a hands-on on RDMA and RoCEv2, and research directions.
+
+By 4 PM I was halfway through, right as the hands-on block started. The first half was about why the network matters for AI training at all: RDMA taking over from TCP and UDP for this traffic, and RoCE as Meta runs it.
+
+<Figure
+  src="/posts/hipc-2026-day-1-quantum-hpc-arise-tutorials/helios-slide.webp"
+  alt="Slide titled Same 72 GPUs, different machine: what AMD Helios changes, with a table comparing it with NVIDIA GB300 NVL72"
+  caption="Same GPU count, different rack. The AMD Helios column had not filled in yet when I took this."
+  credit="Viraj Nalbalwar (slide by Marvell)"
+  creditLabel="Photo"
+  width={1400}
+  height={823}
+/>
+
+Then came rack-scale systems, with the same 72 GPUs in an NVIDIA GB300 NVL72 and in AMD's Helios, and topologies like Google's torus. One line I copied down about simulators trading fidelity against complexity and speed: "there is no universally best fidelity: it depends on what you want to discover".
+
+Next were tensor and expert parallelism and the collectives behind them: AllReduce, Broadcast, AllGather, ReduceScatter and AllToAll. After that, the RoCE stack next to InfiniBand's, and why a two-tier Clos (leaf-spine) network helps: every leaf switch connects to every spine switch, so any two GPUs have many equal-cost paths between them.
+
+The hands-on block, as the tutorial page describes it, models scale-up and scale-out cluster topologies running RoCEv2, then compares collective latency, throughput and congestion. It asks for basic computer architecture, basic networking and some Linux, with no prior simulator experience.
+
+Rinku Shah closed with research directions, including the KV cache and remote memory for inference. Her slide put it plainly: "More Bandwidth Is Not Always the Answer! ... Optimize the critical path, not merely the link!"
+
+## Evening: the SRS keynote on embeddings
+
+The [Student Research Symposium](https://hipc.org/?p=3453) kicked off at 6:45 PM with a keynote by T. K. Satish Kumar of the University of Southern California: *The Power of Representation: Problem-Solving through Embeddings*. The idea is to move a problem into a representation where geometric and analytical tools already work, with graphs as the main example.
+
+<Figure
+  src="/posts/hipc-2026-day-1-quantum-hpc-arise-tutorials/keynote-embeddings.webp"
+  alt="Keynote slide showing a problem embedded into vectors, solved there, then decoded back"
+  caption="The keynote's summary slide: embed, solve on the vectors, decode."
+  credit="Viraj Nalbalwar (slide: USC keynote)"
+  creditLabel="Photo"
+  width={1400}
+  height={887}
+/>
+
+I stayed for it. His closing slides listed where embeddings have worked, including FastMap for graphs and FastMapSVM.
+
+## What's next for us at HiPC
+
+Our SRS paper is *Characterizing Performance Recovery After Transient GPU Resource Interference*, by Ujwal Kitchloo, Aman Verma, Shreesh Kolhatkar, me and Amit Joshi, all from COEP Technological University.
+
+Three more days to go.
