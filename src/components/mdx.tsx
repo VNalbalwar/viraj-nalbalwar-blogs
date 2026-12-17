@@ -7,6 +7,7 @@ import { Compare } from "./Compare";
 import { Diagram } from "./Diagram";
 import { Figure } from "./Figure";
 import { Flow } from "./Flow";
+import { Gallery } from "./Gallery";
 import { Stack } from "./Stack";
 import { Timeline } from "./Timeline";
 import { CopyButton } from "./CopyButton";
@@ -21,6 +22,7 @@ export const mdxComponents: MDXComponents = {
   Diagram,
   Figure,
   Flow,
+  Gallery,
   Stack,
   Terminal,
   Timeline,

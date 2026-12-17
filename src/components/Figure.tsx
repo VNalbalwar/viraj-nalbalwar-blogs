@@ -16,6 +16,7 @@ export function Figure({
   licenseHref,
   creditLabel = "Source",
   narrow = false,
+  zoom = false,
   width = 1200,
   height = 675,
 }: {
@@ -32,13 +33,21 @@ export function Figure({
   creditLabel?: string;
   /** For portraits and other tall or square pictures. */
   narrow?: boolean;
+  /** Link the picture to its full-size file (for slides and screenshots with small text). */
+  zoom?: boolean;
   width?: number;
   height?: number;
 }) {
   return (
     <figure className={`fig ${narrow ? "fig-narrow" : "wide"} m-0`}>
       <div className="figure-frame">
-        <Image src={src} alt={alt} width={width} height={height} sizes={narrow ? "(min-width: 480px) 384px, 92vw" : "(min-width: 1024px) 700px, 92vw"} />
+        {zoom ? (
+          <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`Open the full-size picture: ${alt}`}>
+            <Image src={src} alt={alt} width={width} height={height} sizes={narrow ? "(min-width: 480px) 384px, 92vw" : "(min-width: 1024px) 700px, 92vw"} />
+          </a>
+        ) : (
+          <Image src={src} alt={alt} width={width} height={height} sizes={narrow ? "(min-width: 480px) 384px, 92vw" : "(min-width: 1024px) 700px, 92vw"} />
+        )}
       </div>
       <figcaption className="fig-cap">
         {caption}{" "}

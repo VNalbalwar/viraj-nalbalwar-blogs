@@ -1,0 +1,937 @@
+---
+title: "HiPC 2026 day 2: Nvidia's AI-for-India keynote and sponsor talks"
+description: "Day 2 of HiPC 2026 in Bengaluru: NVIDIA's keynote on AI for India's languages, a session of LLM-systems talks, the sponsor talks and the exhibit hall."
+date: "2026-12-17"
+tags: ["hipc", "hpc", "ai", "conferences"]
+draft: false
+accent: "sun"
+motif: "globe"
+sources:
+  - title: "HiPC 2026 Program at a Glance"
+    url: "https://hipc.org/advance"
+  - title: "HiPC 2026 keynote speakers"
+    url: "https://hipc.org/keynote-speakers/"
+  - title: "AMD PACE: LLM inference on AMD CPUs (GitHub)"
+    url: "https://github.com/amd/AMD-PACE"
+---
+
+Day 2 of HiPC 2026 was "AI Day" on the programme. I was in the main hall for the morning: the opening, NVIDIA's keynote on building AI for India, a session of LLM-systems talks and an hour of sponsor lightning talks, with a walk through the exhibit hall between the keynote and the first session.
+
+That is what this post covers, from my photos and the slides in them. The afternoon is not here (the AWS keynote and BoF, technical sessions 2 and 3, the IRUS symposium), because I have no photos or notes from it. Every slide below belongs to its speaker. Numbers are as printed on the slide and were not checked against outside sources, except where I say so.
+
+<Timeline
+  caption="The stretch of day 2 this post covers, at scheduled times, from the HiPC programme."
+  events={[
+    { date: "8:00 AM", label: "Inauguration and opening remarks" },
+    { date: "8:30 AM", label: "Keynote: Niket Agarwal, NVIDIA", note: "Chair: David Bader" },
+    { date: "9:30 AM", label: "Break and industrial exhibits" },
+    { date: "10:00 AM", label: "Technical session 1: efficient LLM computation", note: "Five papers, until 11:15" },
+    { date: "11:15 AM", label: "Sponsor lightning talks", note: "Until noon" },
+  ]}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/opening-booklet.webp"
+  alt="A hand holding the HiPC 2026 programme booklet and an orange pen, with the welcome slide blurred behind it"
+  caption="The programme booklet, just before the welcome. (8:10 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  narrow
+  zoom
+  width={1400}
+  height={1859}
+/>
+
+## The opening: 59 papers, three keynotes, a lot of posters
+
+The organisers' slides gave the numbers for the week. There are 59 accepted papers, slotted into eight sessions, and three keynotes: Niket Agarwal of NVIDIA on day 2, Franck Cappello of Argonne National Laboratory on day 3 and Apoorva D. Patel of the Indian Institute of Science on day 4. A banquet speaker, Arindam Ghosh of IISc's physics department, and six best-paper nominations (the winner is announced at the banquet) complete the technical programme.
+
+On the accepted papers, the slide says 43% of authors are from India and 36% from the US, with 14% from the rest of Asia and 6% from Europe. By affiliation, 74% are from academia, 13% from industry and 13% from national labs. Six papers have authors from two countries and two have authors from three.
+
+The poster tracks are big. The conference posters slide counts 51 accepted posters: 29 regular posters out of 69 submissions and 22 from technical-paper submissions, with two-minute lightning talks on 18 December. The Students' Research Symposium has 60 posters on display, 17 from PhD students, 19 from master's students and 24 from undergraduates, with its poster session on 19 December. The [programme](https://hipc.org/advance) has the full schedule.
+
+<Gallery>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/opening-welcome-slide.webp"
+  alt="Welcome slide for the 33rd IEEE International Conference on High Performance Computing, with Viktor Prasanna named as steering chair and the sponsoring societies' logos"
+  caption="Organisers' welcome slide, with Viktor Prasanna as steering chair, photographed from the audience. (8:10 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={793}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/opening-co-chairs-slide.webp"
+  alt="Slide thanking the general co-chairs Sanmukh Kuppannagari of Case Western Reserve University and Arnab K. Paul of BITS Pilani, Goa Campus"
+  caption="Thanks to the general co-chairs: Organisers' slide, photographed from the audience. (8:16 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={778}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/opening-accepted-paper-stats.webp"
+  alt="Slide of statistics on the 59 accepted papers with bar charts of papers by country and papers by number of authors"
+  caption="Statistics on the 59 accepted papers: Organisers' slide, photographed from the audience. (8:24 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={773}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/opening-technical-program.webp"
+  alt="Technical program overview slide: 59 papers in 8 sessions, three keynote speakers, a banquet speaker and 6 best paper nominations"
+  caption="Technical program overview: Organisers' slide, photographed from the audience. (8:25 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={825}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/opening-program-and-keynotes.webp"
+  alt="Program overview slide listing the sessions of each day next to the three keynote speakers' portraits"
+  caption="Programme and keynotes by day: Organisers' slide, photographed from the audience. (8:26 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={819}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/opening-posters-slide.webp"
+  alt="Conference posters slide: 51 accepted posters, 29 regular and 22 from technical paper submissions, with lightning talks and a poster session on 18 December"
+  caption="Conference posters: Organisers' slide, photographed from the audience. (8:29 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={787}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/opening-srs-slide.webp"
+  alt="Students' Research Symposium slide: 60 posters, lightning talks and a poster session on 19 December, plus networking and mentoring sessions"
+  caption="Students' Research Symposium: Organisers' slide, photographed from the audience. (8:29 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={796}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/opening-tutorials-morning.webp"
+  alt="Workshops and tutorials slide for the morning of 16 December, listing the HPC-Quantum Algorithms tutorial and four workshops"
+  caption="Day 1, morning tutorials and workshops: Organisers' slide, photographed from the audience. (8:30 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={792}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/opening-tutorials-afternoon.webp"
+  alt="Workshops and tutorials slide for the afternoon of 16 December, listing the ARISE tutorial and four workshops"
+  caption="Day 1, afternoon tutorials and workshops: Organisers' slide, photographed from the audience. (8:31 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={782}
+/>
+
+</Gallery>
+
+The last two slides are day 1, which I wrote up in [HiPC 2026 day 1: quantum HPC and AI network tutorials](/posts/hipc-2026-day-1-quantum-hpc-arise-tutorials).
+
+## NVIDIA's keynote: India's AI problem is a systems problem
+
+Niket Agarwal, a Senior Distinguished Engineer at NVIDIA, gave the keynote, titled *Building AI in India, for India and the World: Challenges, Opportunities, and the Road Ahead*. David Bader of the New Jersey Institute of Technology chaired. The [keynote page](https://hipc.org/keynote-speakers/) describes the talk as an argument that India's under-representation in LLM training data is a systems problem as well as a data problem, covering token costs and KV-cache effects for Indic scripts and the case for post-training and in-country reinforcement-learning compute and evaluation. The same page says he leads NVIDIA's India ecosystem engineering strategy and its India-focused Nemotron research.
+
+<Gallery>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/nvidia-keynote-address-slide.webp"
+  alt="Keynote address slide with Niket Agarwal's portrait, his title at NVIDIA, the talk title and the session chair David Bader of the New Jersey Institute of Technology"
+  caption="Keynote address: Organisers' slide, photographed from the audience. (8:36 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={790}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/nvidia-title-slide-speaker.webp"
+  alt="The speaker standing on stage beside the NVIDIA title slide for the talk Building AI in India, for India and the World, dated 17 December 2026"
+  caption="The opening slide of the keynote, with the speaker at the left. (8:37 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={636}
+/>
+
+</Gallery>
+
+### The problem: languages, voice and the open web
+
+The keynote opened with a slide of greetings in Indian scripts and one question: can AI answer every one of them? The slide's numbers are 22 scheduled languages and 1.4 billion people.
+
+The next slide made the case that India is voice-first. It says 94% of users are mobile-first and 80% mobile-only, that more than 40% of Gemini users in Indic languages talk to it, and that about 60% of typed queries are code-mixed or romanised, like *kal meeting hai?*, which is Hindi and English in one breath. It lists why voice is hard: street noise and cheap phone microphones, 1,369 mother tongues in the Census of India 2011 with accents shifting district to district, mid-sentence code-switching, and a reply budget of about 200 milliseconds, because speech to LLM to speech has to fit inside a human pause.
+
+Then the data. Indian languages are small on the open web, the slide says: 18% of the world's people, but 0.56% of Common Crawl is in major Indian languages (Hindi alone is 0.23%), against 41% of Common Crawl in English. Its conclusion is that India's data has to be manufactured, through crawling, OCR, translation, transcription and curation.
+
+<Gallery>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/nvidia-can-ai-answer-every-one.webp"
+  alt="Dark slide of greetings in many Indian scripts above the question: can AI answer every one of them, with 22 scheduled languages and 1.4 billion people"
+  caption="Can AI answer every one of them?: NVIDIA's slide, photographed from the audience. (8:40 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={810}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/nvidia-india-voice-first.webp"
+  alt="Slide titled India is voice-first with three statistics on mobile use, Gemini users and code-mixed queries, and four reasons voice is hard"
+  caption="India is voice-first: NVIDIA's slide, photographed from the audience. (8:41 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={796}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/nvidia-indian-languages-open-web.webp"
+  alt="Slide titled Indian Languages Are Missing From the Open Web with three figures: 18 percent of the world's people, 0.56 percent of Common Crawl, 41 percent English"
+  caption="Indian languages are missing from the open web: NVIDIA's slide, photographed from the audience. The palm-leaf manuscript on the slide is credited there to the Tamil Virtual Academy, CC BY-SA 3.0. (8:47 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={788}
+/>
+
+</Gallery>
+
+Tokens are the next problem. The slide on token tax says that if the same text takes three times as many tokens, KV-cache memory per request is three times larger, attention compute in prefill is nine times larger and the effective context window is a third. Its footnote gives the reason for the nine: attention prefill grows with the square of the sequence length, while Mamba layers grow linearly.
+
+<Bars
+  caption="What a 3x token count does to a transformer serving an Indian-language prompt, as printed on NVIDIA's keynote slide. The slide also gives a third of the effective context window."
+  unit="x"
+  highlight={1}
+  items={[
+    { label: "Tokens for the same text", value: 3 },
+    { label: "KV-cache memory per request", value: 3 },
+    { label: "Attention compute in prefill", value: 9, note: "grows with the square of length" },
+  ]}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/nvidia-three-times-tokens.webp"
+  alt="Slide titled Three Times the Tokens Means Nine Times the Attention showing 3x KV-cache memory, 9x prefill attention compute and a third of the effective context window"
+  caption="Three times the tokens, nine times the attention: NVIDIA's slide, photographed from the audience. (8:50 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={808}
+/>
+
+### What it costs
+
+The cost slide is the one with a budget attached. It says UPI moved more than 25 billion payments in October 2026, free to the user, and argues AI will reach people through the same kind of public rails. Its illustrative maths: 500 million people each making 10 voice queries a month is 5 billion queries a month, about a fifth of UPI's monthly volume. At 1 cent a query that is $600 million a year, at 0.1 cent it is $60 million and at 0.01 cent it is $6 million. For scale, the slide says the whole IndiaAI Mission is about $1.2 billion over five years, and it sums up its point as efficiency being the product: each tenfold improvement turns a budget crisis into a line item.
+
+<Bars
+  caption="Yearly cost of 5 billion voice queries a month at three prices per query, from NVIDIA's keynote slide (illustrative maths, sources cited there: NPCI UPI data and the IndiaAI Mission Cabinet approval, March 2024)."
+  unit=" $M"
+  highlight={0}
+  items={[
+    { label: "1 cent a query", value: 600 },
+    { label: "0.1 cent a query", value: 60 },
+    { label: "0.01 cent a query", value: 6 },
+  ]}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/nvidia-public-rails-cost.webp"
+  alt="Slide titled Public Rails Mean Public-Service Cost with four Indian public AI services and a cost-per-query table from 1 cent to 0.01 cent"
+  caption="Public rails mean public-service cost: NVIDIA's slide, photographed from the audience. Photos on it are credited to Wikimedia Commons on the slide. (8:43 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={785}
+/>
+
+### How the pipeline fits in a second
+
+A voice question crosses four systems. The slide uses a Class 9 student in Odisha asking a maths question in Odia, by voice: speech recognition (ASR) hears it, an LLM thinks, text-to-speech (TTS) speaks, and a 4G network delivers it. The target is under one second end to end, at a price a school can pay, for 1.4 billion people and 22 languages. It calls that a data, model and systems problem at once.
+
+The next slide gives the budget in numbers: under one second from the end of speech to the first audio, and under ₹1 per minute, all in. Its pipeline is caller, turn detection, streaming ASR, LLM with tools, streaming TTS. Three overlaps buy the budget: ASR keeps transcribing while the caller is still speaking, the LLM prefills on the partial transcript, and TTS starts on the first sentence. The slide marks its timings as illustrative and says the pipeline follows NVIDIA's open Nemotron Voice Agent developer example.
+
+<Gallery>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/nvidia-one-spoken-question.webp"
+  alt="Slide titled One Spoken Question, Four Systems showing the chain from speech recognition to an LLM to text-to-speech to a 4G network"
+  caption="One spoken question, four systems: NVIDIA's slide, photographed from the audience. (8:45 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={829}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/nvidia-cascaded-voice-agent.webp"
+  alt="Slide titled Anatomy of a Cascaded Voice Agent with a pipeline of five stages and a timeline showing speech recognition, LLM prefill and speech synthesis overlapping"
+  caption="Anatomy of a cascaded voice agent: NVIDIA's slide, photographed from the audience. (8:57 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={827}
+/>
+
+</Gallery>
+
+### What NVIDIA said it is building
+
+Post-training is where the slide on capability puts the gains. Using Z.ai's GLM-5.2 and GLM-5.3, which share a pretrained base, it shows gains from post-training alone of 6x on Terminal-Bench 3.0, 1.4x on DeepSWE, 2.2x on SWE-Marathon and 1.8x on AutomationBench. It marks the best closed model on each benchmark (28.3, 66.9, 42.5 and 48.2) and says post-training alone reaches up to 6x on agentic coding and gets ahead of the best closed model on AutomationBench. The slide credits the scores to Z.ai's model cards. In my photo GLM-5.3's own scores are too small to read, so I only use the gains and the closed-model marks.
+
+On compute, the slide on India's AI compute says more than 40,000 NVIDIA GPUs are available as part of the IndiaAI Mission, and that Yotta, E2E, AMI, Reliance, L&T and Neysa are scaling up GPU infrastructure at gigawatt scale. A photo of Yotta's data centre park, home of Shakti Cloud, is on the slide.
+
+On models, the slide on Nemotron 3.5 Super VL describes four stages from Nemotron 3 Super to one open multimodal model with Indic languages built in, and says it keeps 99.5% median accuracy after NVFP4 quantisation across 35 benchmarks. It is released in BF16 and NVFP4, plus a base model. NVIDIA also showed an Indic-LLM-Eval-Suite v1, an open collection across eight capability categories (general chat, instruction following, mathematics, STEM, commonsense, knowledge, code and translation) run on NVIDIA NeMo Gym.
+
+On speech, the Magpie slide calls Magpie TTS an NVIDIA open-weights base model that Indian teams fine-tune. It lists 364 million parameters, 12 languages including Hindi, 47 ms to first audio on one H100 and zero-shot voice cloning from seconds of audio. Gnani.ai's Indic text-to-speech is built on it, the slide says, and has been in production since Global Fintech Fest 2025.
+
+Three Indian teams get a slide: Bodhan AI's TutorBot answers in 22 languages by text or voice, Gnani.ai reports more than 40 million voice interactions a day on its platform (company-reported, the slide notes), and Infosys Topaz got 231 of 240 manufacturing questions right out of the box on Super VL. The keynote closed on a NASA night-time view from the ISS and a slide that says the next twelve months decide what India runs for the rest of the decade.
+
+<Gallery>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/nvidia-post-training-capability.webp"
+  alt="Slide titled Post-Training Is Where Capability Now Comes From, a dumbbell chart of GLM-5.2 and GLM-5.3 on four agentic benchmarks with the best closed model marked"
+  caption="Post-training is where capability comes from: NVIDIA's slide, photographed from the audience. Scores are attributed on the slide to Z.ai's model cards. (8:54 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={826}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/nvidia-india-ai-compute.webp"
+  alt="Slide titled India's AI Compute Is Scaling Up with a map of India, 40,000 plus NVIDIA GPUs, gigawatt-scale partners and a photo of the Yotta Data Center Park"
+  caption="India's AI compute is scaling up: NVIDIA's slide, photographed from the audience. (8:56 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={802}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/nvidia-nemotron-super-vl.webp"
+  alt="Slide titled Making of Nemotron 3.5 Super VL showing four training stages from distillation to reinforcement learning with a 99.5 percent accuracy recovery figure"
+  caption="The making of Nemotron 3.5 Super VL: NVIDIA's slide, photographed from the audience. (9:06 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={829}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/nvidia-indic-llm-eval-suite.webp"
+  alt="Slide titled Indic-LLM-Eval-Suite v1 with eight benchmark categories from general chat to translation"
+  caption="Indic-LLM-Eval-Suite v1: NVIDIA's slide, photographed from the audience. (9:04 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={822}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/nvidia-magpie-tts.webp"
+  alt="Slide titled Speech Synthesis: Magpie, Adapted for India with the model's size, languages and latency and a note on Gnani.ai in production"
+  caption="Magpie TTS, adapted for India: NVIDIA's slide, photographed from the audience. (9:10 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={838}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/nvidia-indian-teams-nemotron.webp"
+  alt="Slide titled Indian Teams Are Building on Nemotron with three examples from education, voice AI and manufacturing"
+  caption="Indian teams building on Nemotron: NVIDIA's slide, photographed from the audience. (9:11 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={810}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/nvidia-closing-slide.webp"
+  alt="Closing keynote slide over a night-time view of land seen from orbit, with the speaker standing in front of it"
+  caption="The closing slide: NVIDIA's slide, photographed from the audience. The image is credited on the slide to NASA, ISS Expedition 46. (9:20 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={776}
+/>
+
+</Gallery>
+
+My read: across these slides the constraint was never model quality on its own. Each one came back to a per-query price, a latency budget or a count of tokens, which is why the keynote read as a talk about systems.
+
+## Technical session 1: efficient LLM computation
+
+The programme puts five papers in the 10:00 session, chaired by Manish Parashar. My photos cover four of them. I have nothing from the mixed-precision SpMV talk from IIIT Allahabad, so it is not described here. I only describe what each slide printed. I did not see the results sections.
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/session1-hall.webp"
+  alt="The main hall during the first technical session, with the speaker at the podium, a slide on screen and the audience seen from behind under a lit ceiling"
+  caption="The hall during session 1. (10:15 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={1054}
+/>
+
+<Gallery>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/session1-skku-imputation-slide.webp"
+  alt="Slide titled Impute-then-detect and imputation bias showing a pipeline from a corrupted window through an imputer and detector to an anomaly score, with a chart of a missed anomaly"
+  caption="Slide from SungKyunKwan University's talk, photographed from the audience. (10:15 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={787}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/session1-adapterslots-slide.webp"
+  alt="Title slide for AdapterSlots++, draft-side SGMV for faithful, scalable multi-tenant LoRA serving, from IIIT Bangalore, with a bar of per-tenant adapters"
+  caption="Title slide of the IIIT Bangalore talk, photographed from the audience. (10:29 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={772}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/session1-block-sparse-title.webp"
+  alt="Title slide of Achieving Efficient Block-Sparse Attention on GPUs with Hypergraph-Guided Scheduling by Changxin Li and Sanmukh Kuppannagari of Case Western Reserve University"
+  caption="Title slide of the Case Western Reserve University talk, photographed from the audience. (10:41 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={824}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/session1-sparse-attention-slide.webp"
+  alt="Slide titled Potential Solution: Sparse Attention, noting that computing only important pairs reduces complexity to order L or L log L, with a small block-sparse grid"
+  caption="Slide from the same talk, photographed from the audience. (10:43 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={800}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/session1-knowledge-graph-title.webp"
+  alt="Title slide of Pipeline-based High Performance Scaling of LLM-Driven Distributed Knowledge Graph Construction with the authors' names and affiliations"
+  caption="Title slide of the knowledge-graph talk, photographed from the audience. (10:57 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={793}
+/>
+
+</Gallery>
+
+The SungKyunKwan talk is *Don't Just Impute, Detect: Task-Aware Diffusion Pipelines for Edge Anomaly Detection*. Its slide describes the usual impute-then-detect pipeline, where a corrupted window goes through an imputer trained without the detector and then a detector, and names two failure modes: missed anomalies, because the gap is filled with the expected normal pattern, and false alarms from boundary artifacts on normal data. It also says point adjustment hides both, so the authors use point-to-point F1.
+
+The IIIT Bangalore talk is AdapterSlots++, *Draft-Side SGMV for Faithful, Scalable Multi-Tenant LoRA Serving*, by Shashank Tippanavar and Vivek Yadav. Its slide says it gives a faithful draft adapter for every tenant, all in one grouped pass. The Case Western Reserve University talk, by Changxin Li and Sanmukh Kuppannagari, is about block-sparse attention on GPUs with hypergraph-guided scheduling. Its slide says sparse attention computes only the important pairs, which reduces complexity to O(L) or O(L log L) without losing accuracy. The last talk, from the University of Moratuwa with co-authors at Acuity Analytics and the University of Tokyo, is about scaling LLM-driven distributed knowledge graph construction with a pipeline.
+
+## Sponsor lightning talks
+
+The sponsors slide splits them into platinum (AMD and AWS), gold (Fujitsu, Infosys, KLA, Marvell and Qualcomm University Relations) and exhibitors. The programme gives the lightning talks 11:15 to noon, chaired by Rashmi Sinha. My photos catch AMD, Fujitsu, KLA, Marvell, BeeGFS, Google, Netweb and TCS Research on stage, in about that order.
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/sponsors-slide.webp"
+  alt="HiPC 2026 sponsors slide listing AMD and AWS as platinum, Fujitsu, Infosys, KLA, Marvell and Qualcomm University Relations as gold, and exhibitors including BeeGFS, Google and Netweb Technologies"
+  caption="The sponsors: Organisers' slide, photographed from the audience. (11:16 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={808}
+/>
+
+### AMD: agents, speculative decoding on CPU plus GPU, and video
+
+AMD went first, with a slide of its compute portfolio: EPYC CPUs, Instinct GPUs, Ryzen CPUs, Radeon GPUs and FPGAs. Four technical slides followed.
+
+The first is PACE-Agent, for agentic AI inference. It splits work into non-LLM execution on the host CPU (orchestration and tool execution, on EPYC Turin and Venice or Ryzen) and LLM execution on a remote gateway, on GPUs (Instinct MI300 and MI400, Radeon) or on server CPUs through PACE inference, ZenDNN and vLLM. The second slide is about the PACE runtime on CPU. It says it delivers about 3.1x higher throughput than OpenVINO and drops wall time on 36,497 RouterBench prompts from 2,769 seconds to 894. The table gives 40.8 prompts a second against 13.2, with P50 latencies of 323.0 ms and 1,279.4 ms. AMD's own [AMD-PACE repository](https://github.com/amd/AMD-PACE) describes PACE as a PyTorch extension for high-performance LLM inference on AMD CPUs, under the MIT licence, with a vLLM plugin; its README does not say how that plugin compares with other CPU backends.
+
+<Bars
+  caption="Wall time for 36,497 RouterBench prompts on AMD's slide: the vLLM-PACE plugin against OpenVINO, as printed there."
+  unit=" s"
+  highlight={0}
+  items={[
+    { label: "vLLM-PACE plugin", value: 894, note: "40.8 prompts a second" },
+    { label: "OpenVINO", value: 2769, note: "13.2 prompts a second" },
+  ]}
+/>
+
+The third slide is Speculative Tensor Parallelism (STeP). A GPU holds a prefix of the reordered feed-forward channels and has two jobs: it is the GPU part of the verifier and it is a standalone draft. The CPU computes the remaining channels. The slide's sequence is draft on the GPU with the most important channels, verify on the GPU while the CPU computes the rest of the feed-forward channels for those tokens concurrently, and combine on the GPU. Attention stays on the GPU and only activations cross the boundary. The fourth slide covers the video codec unit in Versal AI Edge Gen 2 and Prime Gen 2: 12-bit precision, 4:4:4 chroma, H.264 and H.265 hardware encode and decode, 4K60, and 170 GB/s of platform DDR bandwidth, with 4K30 encode and decode at the same time and up to two VCU2 tiles on selected Prime Gen 2 devices. A fifth slide, a poster summary on model-ready autoscaling for LLM serving, says autoscalers lose 65% of burst requests (Ray Serve and Knative), puts startup delay at 91 seconds at 7B and 475 seconds at 72B parameters, and reports 1.3% burst loss and 41% less GPU time than keeping models always warm, on BurstGPT traces from Azure OpenAI.
+
+<Gallery>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/amd-at-hipc.webp"
+  alt="AMD at HiPC slide marking AMD as a platinum sponsor, with a videographer walking in front of the stage"
+  caption="AMD, platinum sponsor: AMD's slide, photographed from the audience. Platinum sponsor. (11:17 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={800}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/amd-compute-portfolio.webp"
+  alt="AMD compute portfolio slide with EPYC CPU, Instinct GPU, Ryzen CPU, Radeon GPU and FPGA"
+  caption="AMD compute portfolio: AMD's slide, photographed from the audience. (11:17 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={825}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/amd-pace-agent.webp"
+  alt="Slide titled AMD PACE-Agent showing non-LLM execution on a host CPU and LLM execution on a remote gateway, GPUs or server CPUs, with four steps from characterisation to deployment"
+  caption="PACE-Agent: AMD's slide, photographed from the audience. (11:19 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={808}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/amd-pace-runtime.webp"
+  alt="Slide titled Accelerating CPU Signal Detection with the PACE runtime, with a latency chart and table comparing the vLLM-PACE plugin with OpenVINO on 36,497 RouterBench prompts"
+  caption="PACE runtime against OpenVINO: AMD's slide, photographed from the audience. (11:20 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={781}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/amd-step-slide.webp"
+  alt="Slide titled Speculative Tensor Parallelism (STeP) with a diagram splitting feed-forward channels between a GPU prefix and the CPU for draft, verify and combine"
+  caption="Speculative Tensor Parallelism (STeP): AMD's slide, photographed from the audience. (11:21 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={815}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/amd-versal-vcu.webp"
+  alt="Slide on the video codec unit in Versal AI Edge Gen 2 and Prime Gen 2 with 12-bit, 4:4:4, H.264 and H.265, 4K60 and 170 GB per second headline numbers"
+  caption="Versal AI Edge Gen 2 and Prime Gen 2 video codec unit: AMD's slide, photographed from the audience. (11:22 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={800}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/amd-autoscaling-poster.webp"
+  alt="Poster summary slide titled Model-Ready Autoscaling for LLM Serving with problem, solution and impact panels"
+  caption="Model-ready autoscaling for LLM serving (poster summary): AMD's slide, photographed from the audience. (11:22 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={793}
+/>
+
+</Gallery>
+
+### Fujitsu: the FUJITSU-MONAKA processor
+
+Fujitsu's slot was the longest in my photos, seven slides on its FUJITSU-MONAKA processor series. The title slide names Toshio Yoshida, Head of Advanced Computing Development Unit (ACDU), and Kouichi Hirai, who heads Software R&D in the same unit, both at Fujitsu Limited in Japan. Its slides carry a © Fujitsu 2026 notice and a FUJITSU-PUBLIC marking.
+
+The roadmap slide runs from the 45 nm SPARC64 K in 2011 and the 7 nm A64FX in Fugaku in 2020 to FUJITSU-MONAKA at 2 nm in 2027, MONAKA-X at 1.4 nm in 2029 and MONAKA-XX, with CPU and NPU fusion, in 2031. The highlights slide lists the first generation as an Arm v9-A design with SVE2, a 3D chiplet with a 2 nm core die and 5 nm SRAM and IO dies, 144 cores in each of two sockets (288 per node), 12 channels of DDR5, PCI Express 6.0 with CXL 3.0, and air cooling. MONAKA-X, it says, goes beyond 200 cores per socket with SVE2 at 512 bits, SME2, an NPU and NVLink Fusion.
+
+On software, one slide covers confidential computing on Arm CCA and another covers LLM inference: gemma4-31B at 71.0 tokens a second and gpt-oss-20b at 361.8 tokens a second at batch size 2, helped by splitting weights across the four NUMA nodes of a single CPU, with a note of more than 200 pull requests across over 30 open-source communities. The industrial AI slide reports surrogate models running 9x faster than HPC simulation for structural analysis (87.7% accuracy, a proof of concept with Dunlop on tyre deformation) and 5x faster for fluid dynamics (91.1%, against OpenFOAM).
+
+The server slide gives three models (2U1N, 1U1N and 2U4N), 2.26x performance per watt and 2.15x per rack, and 1,000 GB/s of memory bandwidth. Its footnote says the ratios are gpt-oss-20b throughput against x86, calculated on the same chassis with a common rack power limit and linear CPU scaling, and subject to change. It lists proof-of-concept servers for loan from the end of August 2026, a global sales launch in November 2026 and shipments from April 2027.
+
+<Timeline
+  caption="Fujitsu's processor roadmap as printed on its keynote slide, not independently checked."
+  events={[
+    { date: "2011", label: "SPARC64 K", note: "45 nm" },
+    { date: "2020", label: "A64FX in Fugaku", note: "7 nm" },
+    { date: "2027", label: "FUJITSU-MONAKA", note: "2 nm" },
+    { date: "2029", label: "FUJITSU-MONAKA-X", note: "1.4 nm" },
+    { date: "2031", label: "FUJITSU-MONAKA-XX", note: "CPU-NPU fusion" },
+  ]}
+/>
+
+<Gallery>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/fujitsu-monaka-title.webp"
+  alt="Title slide FUJITSU-MONAKA, a next-generation processor series for sovereign, energy-efficient AI and HPC, naming two Fujitsu speakers"
+  caption="FUJITSU-MONAKA title slide: Fujitsu's slide, photographed from the audience. It carries a (c) Fujitsu 2026 notice. (11:25 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={807}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/fujitsu-monaka-series.webp"
+  alt="Slide titled FUJITSU-MONAKA Series with data centre and security pillars above a roadmap from SPARC64 K in 2011 to MONAKA-XX in 2031"
+  caption="FUJITSU-MONAKA series roadmap: Fujitsu's slide, photographed from the audience. It carries a (c) Fujitsu 2026 notice. (11:26 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={809}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/fujitsu-monaka-highlights.webp"
+  alt="Slide titled FUJITSU-MONAKA Highlights comparing MONAKA and MONAKA-X on architecture, cores, memory, interconnect and cooling"
+  caption="FUJITSU-MONAKA highlights: Fujitsu's slide, photographed from the audience. It carries a (c) Fujitsu 2026 notice. (11:27 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={807}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/fujitsu-confidential-computing.webp"
+  alt="Slide titled Confidential computing for data security with a normal world and secure world diagram and a software, firmware and hardware root-of-trust stack"
+  caption="Confidential computing: Fujitsu's slide, photographed from the audience. It carries a (c) Fujitsu 2026 notice. (11:29 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={811}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/fujitsu-llm-inference.webp"
+  alt="Slide on FUJITSU-MONAKA AI inference with tokens-per-second figures for two models and a before and after diagram of weights spread across four NUMA nodes"
+  caption="LLM inference performance: Fujitsu's slide, photographed from the audience. It carries a (c) Fujitsu 2026 notice. (11:30 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={800}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/fujitsu-industrial-ai.webp"
+  alt="Slide titled FUJITSU-MONAKA Accelerates Industrial AI with a tyre deformation surrogate model and a fluid dynamics comparison against OpenFOAM"
+  caption="Industrial AI: Fujitsu's slide, photographed from the audience. It carries a (c) Fujitsu 2026 notice. (11:34 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={800}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/fujitsu-server-deployment.webp"
+  alt="Slide titled Fujitsu MONAKA Server and Deployment Model with three server models, performance figures and an availability schedule"
+  caption="Server and deployment model: Fujitsu's slide, photographed from the audience. It carries a (c) Fujitsu 2026 notice. (11:36 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={811}
+/>
+
+</Gallery>
+
+### KLA, Marvell, BeeGFS, Google, Netweb and TCS Research
+
+KLA's slide shows the manufacturing flow its tools sit in: wafers and reticles checked for quality, then deposition, lithography, etch, CMP, repeat, packaging.
+
+Marvell's slide says it has 20 years of operations in India, its largest presence outside the US, headcount that has doubled in five years and 350% growth in R&D investment, and points to its Collaborative Research Facility at IIT Hyderabad. Its HiPC section lists the ARISE tutorial from day 1 and posters and papers by Marvell-mentored students from IIT Hyderabad, IIIT Delhi and BITS Pilani, with a booth at A-8.
+
+BeeGFS showed a parallel file system with three tiers: flash for hot data, metadata and training shards, capacity on HDD for warm data sets, and cold for archives, with remote targets for S3 object storage, cross-site sync and external POSIX systems such as Lustre, GPFS and NFS.
+
+Netweb's slide, *Tyrone DLC Rack: India's path to FP64 exascale*, argues for a precise exaflop and says one liquid-cooled rack holds 56 dual-socket servers and 28,672 cores. It claims 1.78 PF of HPL per rack at 109 kW, 563 racks for one exaflop sustained, and 90% of the heat removed by warm water. It compares FP64 with rack-scale AI systems and says its design delivers 23 times more. Its footnote cites NVIDIA's GB300 NVL72 specification and the Arka system at 11.77 PF.
+
+TCS Research's slide, *Right Compute, Before Deployment*, describes picking compute for a workload by predicting performance across hardware and choosing the best trade-off within a service-level objective and budget, with lower cost, SLA-compliant latency and energy efficiency as the stated effect. Google's slide, with an image credited on it to ImageFX, says AI is the most profound platform shift of our lifetimes.
+
+<Gallery>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/kla-semiconductor-flow.webp"
+  alt="KLA slide titled KLA Tools Enable Manufacturing Semiconductor Chips showing a process flow from wafers and reticles through deposition, lithography, etch, CMP and packaging"
+  caption="KLA tools in chip manufacturing: KLA's slide, photographed from the audience. (11:39 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={805}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/marvell-in-india.webp"
+  alt="Marvell slide on its India operations, its HiPC activities including the ARISE tutorial, and its booth number"
+  caption="Marvell in India: Marvell's slide, photographed from the audience. (11:46 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={811}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/beegfs-storage-tiers.webp"
+  alt="BeeGFS slide titled Storage performance with no lock-in showing compute, network, a three-tier parallel file system and remote targets"
+  caption="BeeGFS storage tiers: BeeGFS's slide, photographed from the audience. (11:52 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={820}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/netweb-tyrone-rack.webp"
+  alt="Netweb slide titled Tyrone DLC Rack: India's path to FP64 exascale with four panels and headline figures for racks, FP64 and warm-water cooling"
+  caption="Tyrone DLC rack: Netweb's slide, photographed from the audience. (11:58 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={823}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/tcs-right-compute.webp"
+  alt="TCS Research slide titled Right Compute, Before Deployment with panels for the problem, what TCS does and the impact"
+  caption="Right compute, before deployment: TCS Research's slide, photographed from the audience. (12:01 PM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={794}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/google-platform-shift.webp"
+  alt="Google slide reading AI is the most profound platform shift of our lifetimes over an image of Earth from orbit"
+  caption="Google's talk: Google's slide, photographed from the audience. The image is credited on the slide to ImageFX. (11:56 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={817}
+/>
+
+</Gallery>
+
+The other turns on stage were logo slides, which I include for completeness:
+
+<Gallery>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/logo-kla.webp"
+  alt="Full-screen KLA logo slide"
+  caption="KLA's opening slide. (11:39 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={790}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/logo-marvell.webp"
+  alt="Full-screen Marvell logo slide"
+  caption="Marvell's opening slide. (11:45 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={774}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/logo-qualcomm.webp"
+  alt="Gold sponsors slide with the Qualcomm University Relations logo"
+  caption="Qualcomm University Relations' slide. (11:50 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={785}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/logo-beegfs.webp"
+  alt="Full-screen BeeGFS logo slide"
+  caption="BeeGFS's opening slide. (11:51 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={782}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/logo-google.webp"
+  alt="Full-screen Google logo slide"
+  caption="Google's opening slide. (11:55 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={776}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/logo-netweb.webp"
+  alt="Full-screen Netweb Technologies logo slide with the presenter standing in front"
+  caption="Netweb's opening slide. (11:57 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={776}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/logo-tcs.webp"
+  alt="Full-screen TCS Research logo slide"
+  caption="TCS Research's opening slide. (12:01 PM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={782}
+/>
+
+</Gallery>
+
+## The exhibit hall, between the keynote and session 1
+
+The industrial exhibits ran 9:30 to 6:30 (per the programme), and my photos of them are from the stretch between the keynote and session 1. Fujitsu's booth had two screens running *Data platform SW stack on FUJITSU-MONAKA* and *FUJITSU-MONAKA software ecosystem*. At AMD's booth, a banner read *Built for enterprise AI scale*. A screen showed the STeP diagram with the names ModHiFi, SliceGPT and SVD-LLM on it, and a laptop had a paper open on speculative tensor parallelism for concurrent heterogeneous inference of LLMs. A second panel was for the Radeon AI PRO R9700 with 32 GB of VRAM, and a screen there was titled *The Heterogeneity Gap*. The same STeP idea is in the AMD sponsor slide above, and a third AMD screen walked through speculative decoding, with AMD EPYC and INSTINCT parts displayed under it.
+
+<Gallery>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/exhibit-fujitsu-booth.webp"
+  alt="The Fujitsu booth at HiPC with two screens showing FUJITSU-MONAKA software stacks and a crowd of attendees around them"
+  caption="The Fujitsu booth. (9:51 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1400}
+  height={804}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/exhibit-amd-step-demo.webp"
+  alt="AMD's booth with a Built for Enterprise AI Scale banner, a screen showing the speculative tensor parallelism diagram, a laptop with a paper open and AMD staff talking to an attendee"
+  caption="AMD's booth, with the STeP diagram on screen. (10:05 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  narrow
+  zoom
+  width={1400}
+  height={1859}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/exhibit-amd-speculative-decoding.webp"
+  alt="AMD's booth screen titled Overview of Speculative Decoding Approaches, above AMD EPYC and INSTINCT display packages and a laptop"
+  caption="AMD's booth, a screen on speculative decoding approaches. (10:05 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  narrow
+  zoom
+  width={1400}
+  height={1867}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/exhibit-amd-heterogeneity.webp"
+  alt="AMD's panel for the Radeon AI PRO R9700 with 32 GB of VRAM, above a screen titled The Heterogeneity Gap"
+  caption="AMD's booth, the Radeon AI PRO R9700 panel. (10:05 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={1152}
+  height={1152}
+/>
+
+</Gallery>
+
+## What this post leaves out
+
+The rest of the day's programme is the AWS Birds of a Feather (1:00 to 3:30 PM), technical session 2 on architecture-aware models, the AWS industry keynote by Kirti Devi, *HPC Reinvented: Accelerating Discovery with AI*, technical session 3 on edge computing and the IRUS symposium, all listed on the [programme](https://hipc.org/advance). I have no photos or notes from them, so I am not writing about them. Our Student Research Symposium paper comes later in the week.
+
+<Figure
+  src="/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks/author-selfie.webp"
+  alt="The author wearing glasses, a black jacket and a HiPC lanyard, photographed from below with the hall's ceiling lights behind"
+  caption="Between sessions. (11:52 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  narrow
+  zoom
+  width={1400}
+  height={1864}
+/>

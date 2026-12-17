@@ -34,13 +34,13 @@ if (cmd === "pick") {
   const seq = lanesCfg.sequence;
   let lane = forced ?? seq[state.cursor % seq.length];
   const notes = readyNotes();
-  if (lane === "notes" && notes.length === 0) lane = "explainer"; // nothing real to write about
+  if ((lane === "notes" || lane === "report") && notes.length === 0) lane = "explainer"; // nothing real to write about
   if (!lanesCfg.lanes[lane]) {
     console.error(`unknown lane: ${lane}`);
     process.exit(2);
   }
   const cfg = lanesCfg.lanes[lane];
-  const notesFile = lane === "notes" ? notes[0] : "";
+  const notesFile = lane === "notes" || lane === "report" ? notes[0] : "";
   console.log(
     JSON.stringify({
       lane,

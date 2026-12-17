@@ -146,7 +146,7 @@ if (dashes > 2) err(`${dashes} em dashes (max 2)`);
 if (/[\u{1F300}-\u{1FAFF}]/u.test(raw)) err("no emoji");
 
 // invented experience and invented output (everything except the notes lane)
-if (laneName !== "notes") {
+if (!["notes", "report"].includes(laneName)) {
   const claims = prose.match(/\b(I|we) (ran|tried|tested|benchmarked|measured|installed|built|broke|fixed|deployed|set up|spent)\b[^.]{0,60}/gi) ?? [];
   for (const c of claims) err(`claims personal experience: "${c.trim()}"`);
   if (/\bmy (laptop|machine|rig|setup|4060|server|desktop|homelab|cluster)\b/i.test(prose)) err("describes the author's own machine or setup");
