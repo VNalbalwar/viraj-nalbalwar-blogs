@@ -1,5 +1,5 @@
 {
-  "cursor": 9,
+  "cursor": 10,
   "covered": [
     {
       "slug": "jensen-huang-nvidia-ceo-resigned-reinstated",
@@ -45,6 +45,11 @@
       "slug": "hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks",
       "lane": "report",
       "date": "2026-12-17"
+    },
+    {
+      "slug": "hipc-2026-day-3-agentic-science-keynote-hpc-talks",
+      "lane": "report",
+      "date": "2026-12-18"
     }
   ]
 }

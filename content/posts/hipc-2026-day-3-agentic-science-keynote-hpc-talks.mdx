@@ -1,0 +1,844 @@
+---
+title: "HiPC 2026 day 3: agentic science and the FP64 squeeze"
+description: "Day 3 of HiPC 2026: Franck Cappello on AI agents doing science, in-network collectives, faster FP64 on GPUs, processing in memory and AMD's AUP talk."
+date: "2026-12-18"
+tags: ["hipc", "hpc", "ai", "conferences"]
+draft: false
+accent: "pine"
+motif: "chip"
+sources:
+  - title: "HiPC 2026 Program at a Glance"
+    url: "https://hipc.org/advance"
+  - title: "HiPC 2026 keynote speakers"
+    url: "https://hipc.org/keynote-speakers/"
+  - title: "Executive order: Launching the Genesis Mission (White House)"
+    url: "https://www.whitehouse.gov/presidential-actions/2025/11/launching-the-genesis-mission/"
+  - title: "Advanced Plant Phenotyping Laboratory (Oak Ridge National Laboratory)"
+    url: "https://www.ornl.gov/appl/"
+  - title: "Donald Knuth, Claude's Cycles (Stanford)"
+    url: "https://cs.stanford.edu/~knuth/papers/claude-cycles.pdf"
+  - title: "OpenAI: On the Navier-Stokes Millennium Prize Problem"
+    url: "https://openai.com/index/navier-stokes-solution/"
+  - title: "Interesting Engineering: OpenAI's largest math release"
+    url: "https://interestingengineering.com/ai-robotics/openai-largest-math-release-lean-proofs"
+  - title: "Science Times: the Riemann hypothesis claim"
+    url: "https://www.sciencetimes.com/articles/62937/20261123/anthropic-mathematician-claims-claude-ai-helped-solve-famous-riemann-hypothesis.htm"
+  - title: "Humanity's Last Exam (Wikipedia)"
+    url: "https://en.wikipedia.org/wiki/Humanity%27s_Last_Exam"
+  - title: "ARC Prize: ARC-AGI-3"
+    url: "https://arcprize.org/arc-agi/3"
+  - title: "US Department of Energy: Quantum Genesis Q Competition"
+    url: "https://www.energy.gov/science/articles/doe-launches-competition-accelerate-development-worlds-first-fault-tolerant"
+  - title: "Quantum Computing Report: formally verified quantum programs"
+    url: "https://quantumcomputingreport.com/google-deepmind-and-google-quantum-ai-use-lean-4-to-discover-formally-verified-quantum-algorithms/"
+  - title: "Accelerating scientific discovery with Co-Scientist (arXiv 2502.18864)"
+    url: "https://arxiv.org/abs/2502.18864"
+  - title: "NVIDIA: in-network computing with SHARP"
+    url: "https://developer.nvidia.com/blog/advancing-performance-with-nvidia-sharp-in-network-computing"
+  - title: "libfabric fi_collective man page"
+    url: "https://ofiwg.github.io/libfabric/main/man/fi_collective.3.html"
+  - title: "MPICH pull request 7998: fi_collective offload"
+    url: "https://github.com/pmodels/mpich/pull/7998"
+  - title: "AMD PACE (GitHub)"
+    url: "https://github.com/amd/AMD-PACE"
+---
+
+
+Day 3 of HiPC 2026 in Bengaluru was "HPC Day" on the programme, and it started with AI agents doing science. By mid-morning it was down in the wiring: who should do the adding in an all-reduce, and how to get 64-bit arithmetic back out of GPUs that keep favouring smaller numbers.
+
+This post follows my photos and my page of keynote notes: Franck Cappello's keynote, most of the data-management session, one slide from the early afternoon and AMD's industry keynote. Every slide belongs to its speaker. Numbers are as printed on screen unless I link a source for them.
+
+<Timeline
+  caption="The parts of day 3 this post covers. Scheduled times from the HiPC programme, except the 2:18 PM slide, which is a camera time."
+  events={[
+    { date: "8:30 AM", label: "Keynote: Franck Cappello, Argonne", note: "Chair: Rupesh Nasre" },
+    { date: "10:00 AM", label: "Technical session 4: data management", note: "Chair: T.V. Kalyan" },
+    { date: "12:00 PM", label: "Lunch" },
+    { date: "2:18 PM", label: "A talk on a graph data structure" },
+    { date: "3:45 PM", label: "Industry keynote: AMD", note: "Chair: Vivek Yadav" },
+  ]}
+/>
+
+## Cappello's keynote: agents are moving from the chat window into the lab
+
+The [keynote title](https://hipc.org/advance) was a mouthful: *How AI will drastically change the way science is done: Genesis Mission, Hypothesis generation, and Integration with HPC and quantum computing*. Franck Cappello is at Argonne National Laboratory, and the [speaker page](https://hipc.org/keynote-speakers/) lists him as an IEEE and ACM fellow and a former director of the Grid'5000 testbed.
+
+His agenda had five parts: what makes agentic science possible, agentic science at national scale, HPC plus AI plus quantum computing, hypothesis generation, and questions for the research community. One slide showed how ChatGPT drew the idea after a revision: a researcher and a robot sharing a lab bench.
+
+<Gallery>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/keynote-address-title.webp"
+  alt="Keynote address slide with Franck Cappello, his talk title and the session chair, seen across the hall"
+  caption="The opening slide of the keynote. (8:35 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={6640}
+  height={1992}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/keynote-agenda.webp"
+  alt="Agenda slide listing five parts of the talk next to a circular diagram of the accelerated scientific method"
+  caption="The agenda, with the study, hypothesis, test, assess and report loop. (8:40 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4519}
+  height={1666}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/agentic-science-robot.webp"
+  alt="Slide captioned Agentic Science showing a researcher and a humanoid robot working in a laboratory"
+  caption="Agentic science, as drawn by ChatGPT after revision. (8:37 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4963}
+  height={1777}
+/>
+
+</Gallery>
+
+The national-scale example was the US Genesis Mission. It comes from an [executive order signed on 24 November 2025](https://www.whitehouse.gov/presidential-actions/2025/11/launching-the-genesis-mission/), which puts the Department of Energy in charge and has it build a platform of lab supercomputers, secure cloud computing, models, datasets and tools for autonomous experiments.
+
+The showpiece on the slides was OPAL, a self-learning, self-driving biology lab. The goal printed there is plants that can mine rare earth elements, and an AI agent ties a plant-imaging facility to HPC so it can change growing conditions, run the robots and read the traits back. The slide put it at 600x faster scientific workflow and 100x more biological traits extracted than doing it by hand. That imaging facility is real and has its own page: [Oak Ridge's plant phenotyping lab](https://www.ornl.gov/appl/) describes a 700-foot automated track, room for up to 500 large plants (the slide said 520) and round-the-clock running.
+
+<Gallery>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/genesis-opal-lab.webp"
+  alt="Slide on the OPAL self-driving biology lab with a photo of plants in an imaging station and the 600x and 100x figures"
+  caption="OPAL, the self-driving plant lab. (8:39 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4222}
+  height={1574}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/osprey-accelerator-tuning.webp"
+  alt="Slide on the Osprey agentic platform for tuning particle accelerators, with a control room photo and a workflow diagram"
+  caption="Osprey: an operator asks in plain language, the agent tunes the accelerator. (9:05 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4111}
+  height={1537}
+/>
+
+</Gallery>
+
+The second example was Osprey, an agent for tuning particle accelerators. Beam time is limited and tuning a 10 GeV electron beam by hand is slow. On the slide, an operator types what they want, the agent proposes a plan (a digital twin for a first guess, then optimiser runs) and executes it on the live machine. At SLAC's FACET-II it reportedly did laser tuning through to beam energy correction 4x faster than by hand.
+
+Then the money and the people. A portfolio slide showed 14 Phase II projects, with the figures $15M and 3 years beside them, spanning fusion, RNA structure, particle physics, geothermal reservoirs and quantum magnets. An October hackathon slide reported more than 450 participants, 185 funded teams and 19 sessions on deploying, preparing data and building agent workflows.
+
+<Gallery>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/genesis-science-portfolio.webp"
+  alt="Slide titled The Science Portfolio listing fourteen Genesis Mission Phase II projects"
+  caption="The Phase II science portfolio. (9:03 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4185}
+  height={1537}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/genesis-hackathon.webp"
+  alt="Slide on the Genesis Mission October hackathon with three room photos, participant counts and two participant comments"
+  caption="The October hackathon in numbers. (9:03 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4222}
+  height={1555}
+/>
+
+</Gallery>
+
+## The maths results on screen, and what their sources say
+
+Three slides ran through recent results where a model did serious mathematics. "AI solved it" tends to lose its fine print on the way out of the hall, so here it is with sources.
+
+The first was Knuth's digraph problem: split the arcs of a particular three-dimensional wraparound graph into three cycles that each visit every vertex. [Donald Knuth's own note](https://cs.stanford.edu/~knuth/papers/claude-cycles.pdf), titled *Claude's Cycles*, says Claude Opus 4.6 found a construction that works for odd sizes, after his friend Filip Stappers posed the question and coached it along. Stappers tested it for odd sizes from 3 to 101, and Knuth then sets about proving it in the same note.
+
+The second slide stacked three announcements:
+
+- **Navier-Stokes, 8 September.** [OpenAI says](https://openai.com/index/navier-stokes-solution/) an internal system showed that a smooth fluid can develop a singularity in finite time, using on the order of 10,000 agents for about 88 hours, plus 17 more to check it in the Lean proof assistant. It is the company's own claim; the page reports no peer review and says OpenAI will not claim the Millennium Prize.
+- **722 results, 6 October.** These are [722 manuscripts in 372 families](https://interestingengineering.com/ai-robotics/openai-largest-math-release-lean-proofs), not 722 closed problems, and many had no Lean version at release.
+- **Riemann hypothesis, 20 November.** [Science Times reports](https://www.sciencetimes.com/articles/62937/20261123/anthropic-mathematician-claims-claude-ai-helped-solve-famous-riemann-hypothesis.htm) that Levent Alpöge, working with Claude, released about 17 million lines of Lean, and that the Lean and Mathlib communities confirmed it compiles and states the right theorem. The same piece notes that humans still have to digest the ideas, and that the prize needs publication and acceptance.
+
+<Gallery>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/knuth-problem.webp"
+  alt="Slide on the Knuth problem showing the statement, the first page of the note and a 3D graph"
+  caption="The Knuth problem. (8:42 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4296}
+  height={1666}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/navier-stokes-riemann.webp"
+  alt="Slide listing the Navier-Stokes, 722 results and Riemann hypothesis announcements with dates"
+  caption="Three announcements in under eleven weeks. (8:45 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4147}
+  height={1667}
+/>
+
+</Gallery>
+
+A takeaway box laid over those results drew the conclusion. Throw a thousand times more agents at a big search space and hard problems start to fall. Automated checking is what lets that scale, while the proofs themselves get too hard for humans to read. Humans still steer the hardest cases, for now. The slide summed it up as a move from proof scarcity to proof abundance, and credited the line to T. Tao.
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/proof-abundance.webp"
+  alt="Overlay listing takeaways about many agents, automated verification with Lean and proofs becoming hard for humans to read"
+  caption="The keynote takeaways on machine-made proofs. (8:47 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4184}
+  height={1648}
+/>
+
+Benchmarks followed. Humanity's Last Exam is [2,500 hard questions with a private set held back](https://en.wikipedia.org/wiki/Humanity%27s_Last_Exam), and the slide's overlay read 74.2% for Claude Fable 5.2 without tools and, with a question mark, about 90% with them. ARC-AGI-3 drops an agent into small games with no written instructions; [its makers say](https://arcprize.org/arc-agi/3) a 100% score means beating every game as efficiently as humans. The leaderboard shown on screen had GPT-6 Astra with a provider adapter at 99.9%, at a cost of $18.8K. My read: that cost figure deserves as much attention as the score.
+
+<Gallery>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/humanitys-last-exam.webp"
+  alt="Slide describing Humanity's Last Exam with example questions, a score chart over time and a bar chart"
+  caption="Humanity's Last Exam on the slide. (8:48 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4166}
+  height={1648}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/arc-agi-3.webp"
+  alt="Slide describing the three ARC-AGI benchmark generations with sample puzzles"
+  caption="The three ARC-AGI generations. (8:50 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={3925}
+  height={1648}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/arc-agi-3-leaderboard.webp"
+  alt="ARC-AGI-3 leaderboard chart plotting score against cost"
+  caption="The ARC-AGI-3 leaderboard: score against cost. (8:50 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4629}
+  height={1629}
+/>
+
+</Gallery>
+
+One more slide split an agent system into layers: the model does inference, a control loop around it builds the prompt, calls tools, reads results and decides when to stop, and both sit on a runtime. A goal, on that slide, needs a target state, a success test and limits such as budget, time and permissions.
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/agentic-ecosystem.webp"
+  alt="Slide defining a goal and drawing development, agent execution and infrastructure layers"
+  caption="The agent stack in three layers. (8:51 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4147}
+  height={1629}
+/>
+
+<Stack
+  caption="The layers on the agentic ecosystem slide, top to bottom."
+  layers={[
+    { label: "Development", note: "frameworks, SDKs and skills" },
+    { label: "Agent execution", note: "control loop, model and tools" },
+    { label: "Infrastructure", note: "the runtime it all runs on" },
+  ]}
+/>
+
+## Quantum computers and co-scientists joined the same loop
+
+The third part of the talk opened with credits to Devesh Tiwari (Northeastern), Miwako Tsuji (Riken) and Jeff Larson (Argonne). First came Quantum Genesis. The Department of Energy's [competition announcement](https://www.energy.gov/science/articles/doe-launches-competition-accelerate-development-worlds-first-fault-tolerant), dated 17 September 2026, asks for machines with at least 100 logical qubits that can run hundreds of millions of fault-tolerant operations, with up to $215 million planned. The slide added a goal of demonstrating systems in 2028.
+
+<Gallery>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/hpc-ai-quantum-section.webp"
+  alt="Section title slide reading HPC plus AI plus Quantum Computing with three contributor names"
+  caption="The start of the quantum section. (9:10 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4518}
+  height={1537}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/quantum-genesis.webp"
+  alt="Slide on the Quantum Genesis initiative with its three parts and competition targets"
+  caption="Quantum Genesis and the competition targets. (9:11 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4222}
+  height={1537}
+/>
+
+</Gallery>
+
+The use-case list, which the slide attributes to ChatGPT, had five items: quantum hardware solving a sub-problem inside a classical workflow, AI helping run quantum algorithms, AI discovering new ones, AI spotting which parts of a scientific code could move to a quantum machine, and AI-guided discovery. The worked example was ZenKO, where the quantum side samples configurations of a molecule and the classical side diagonalises to find the ground state.
+
+The integration slide was full of scheduling questions. How do you make a quantum processor a first-class accelerator? Who schedules CPU, GPU and QPU together? Can GPUs keep up with error correction in real time? Riken's software stack was shown as an example, with real hardware and simulators behind a common scheduler.
+
+<Gallery>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/hpc-ai-quantum-use-cases.webp"
+  alt="Slide listing five HPC, AI and quantum use cases with a hybrid workflow diagram"
+  caption="Use cases for HPC, AI and quantum together. (9:14 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4222}
+  height={1593}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/hpc-ai-quantum-integration.webp"
+  alt="Slide with a table of research questions on integrating quantum processors and the Riken software stack diagram"
+  caption="Open integration questions, and Riken's stack. (9:15 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4167}
+  height={1593}
+/>
+
+</Gallery>
+
+Next was a Google DeepMind paper where teams of agents write quantum programs and Lean proves they do what they claim. The slide listed a 290x cheaper arcsine routine, 11.8x on a fusion physics simulation, about 8x on photochemistry, about 2.5x on a drug-metabolism simulation and 2.57x fewer query rounds for one version of Grover search. A [10 November write-up of the paper](https://quantumcomputingreport.com/google-deepmind-and-google-quantum-ai-use-lean-4-to-discover-formally-verified-quantum-algorithms/) gives slightly different figures for two of those (10.9x and 2.55x), so it may have been revised since. The slide's own footer adds the caveat: these are resource and cost estimates, not measured speedups on quantum hardware.
+
+<Flow
+  caption="The loop on the verified quantum programs slide."
+  steps={[
+    { label: "Humans specify", note: "problem, Lean spec, cost model" },
+    { label: "Agent teams explore", note: "propose improvements" },
+    { label: "Share and debate", note: "shared notes, agent conferences" },
+    { label: "Lean verifies", note: "proofs checked by machine" },
+  ]}
+/>
+
+The keynote ended on the step Cappello's agenda called the most consequential one: coming up with the hypothesis. The example was Google's Co-Scientist, where separate agents generate ideas, review them, rank them in tournaments and evolve the winners. The [paper](https://arxiv.org/abs/2502.18864) reports validation in three biomedical areas: drug repurposing, new target discovery and mechanisms of antimicrobial resistance, including repurposing candidates for acute myeloid leukaemia that held up in in-vitro experiments.
+
+<Gallery>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/verified-quantum-programs.webp"
+  alt="Slide on a Google DeepMind paper about formally verified quantum programs with reported improvement factors"
+  caption="Agents propose quantum programs, Lean checks them. (9:16 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4222}
+  height={1648}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/ai-co-scientist.webp"
+  alt="Slide on Google Co-scientist with its multi-agent architecture and evaluation chart"
+  caption="Co-Scientist and its agents. (9:20 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4148}
+  height={1630}
+/>
+
+</Gallery>
+
+## Session 4, part one: letting the network do the math
+
+[Technical session 4](https://hipc.org/advance) was on data management. The first slide I have is GELA, from Pu Zhao, Kaifei Tang and Jia Wang of Songshan Laboratory, on load balancing for RDMA networks. The idea fits in two lines: returning acknowledgements report how long packets queued along a path, and the source top-of-rack switch uses that to route new flows.
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/gela-rdma-load-balancing.webp"
+  alt="Title slide for GELA, a queuing latency aware framework for RDMA load balancing"
+  caption="GELA on the main screen. (10:30 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={3500}
+  height={1129}
+/>
+
+Two talks from the Network Based Computing Laboratory came next, both about in-network computing. In an all-reduce, every node holds a number and every node needs the total. Normally the hosts pass data around and add it up themselves; with in-network computing the switches add it on the way through. NVIDIA's version, [SHARP](https://developer.nvidia.com/blog/advancing-performance-with-nvidia-sharp-in-network-computing), does this for all-reduce, reduce and broadcast on InfiniBand. The catch on the slide: each network has its own API for it.
+
+The first talk's answer was to go through libfabric, the common fabric layer, which already defines [collective calls](https://ofiwg.github.io/libfabric/main/man/fi_collective.3.html). On miniAMR, a mesh-refinement application that leans hard on all-reduce, the gap grew with scale.
+
+<Gallery>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/in-network-computing.webp"
+  alt="Background slide on in-network computing with a tree of switches doing aggregation"
+  caption="In-network computing: the switches aggregate. (10:45 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4944}
+  height={1777}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/libfabric-inc-miniamr.webp"
+  alt="Evaluation slide with stacked bars comparing MPI and MPI with Libfabric-INC on miniAMR at 4, 8 and 16 nodes"
+  caption="miniAMR with and without Libfabric-INC. (10:55 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={5000}
+  height={1777}
+/>
+
+</Gallery>
+
+<Bars
+  unit="s"
+  highlight={5}
+  caption="miniAMR end-to-end latency as printed on the Libfabric-INC slide. Lower is better. The slide gives the 16-node gain as 31.3%."
+  items={[
+    { label: "MPI, 4 nodes", value: 4.28 },
+    { label: "With INC, 4 nodes", value: 3.89 },
+    { label: "MPI, 8 nodes", value: 5.69 },
+    { label: "With INC, 8 nodes", value: 4.41 },
+    { label: "MPI, 16 nodes", value: 7.1 },
+    { label: "With INC, 16 nodes", value: 4.88 },
+  ]}
+/>
+
+The second talk took the same trick to OpenSHMEM, a partitioned global address space library built around one-sided puts, gets and atomics. It targets HPE's Slingshot network, whose CXI hardware can do collectives, with limits: at most 32 bytes per call, 8 operations in flight on a Rosetta switch, and a two-sided setup that a one-sided library does not naturally have. The authors are from Ohio State, Texas Tech and Los Alamos.
+
+<Gallery>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/cxi-pgas-title.webp"
+  alt="Title slide for CXI hardware aware collectives in PGAS with the author list"
+  caption="The CXI collectives paper. (11:03 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4970}
+  height={1796}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/openshmem.webp"
+  alt="Slide explaining OpenSHMEM and its partitioned global address space with coloured memory blocks"
+  caption="OpenSHMEM in one slide. (11:05 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4963}
+  height={1759}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/cxi-collectives.webp"
+  alt="Slide on CXI collectives with a software stack diagram and a table of supported operators"
+  caption="What CXI offload can and cannot do. (11:07 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4914}
+  height={1770}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/cxi-motivating-questions.webp"
+  alt="Slide of motivating questions about Slingshot in-network collectives and MPICH"
+  caption="The questions the work set out to answer. (11:09 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4899}
+  height={1796}
+/>
+
+</Gallery>
+
+My read: this talk was refreshingly frank about limits. On barriers, the hardware path cut latency by up to 50% against plain Sandia OpenSHMEM at 8 nodes, but building the multicast trees exhausts switch resources at larger scales. The conclusion slide said outright that some cases benefit on current HPE hardware and some do not. MPICH is trying the same route: its [pull request for fi_collective offload](https://github.com/pmodels/mpich/pull/7998) was still a draft marked on hold when I checked.
+
+<Gallery>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/cxi-barrier-results.webp"
+  alt="Barrier synchronisation results with latency charts from 2 to 128 nodes"
+  caption="Barrier latency, 2 to 128 nodes. (11:12 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4889}
+  height={1796}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/cxi-conclusion.webp"
+  alt="Conclusion and future work slide for the CXI collectives paper"
+  caption="Conclusions, including where offload did not help. (11:15 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4899}
+  height={1785}
+/>
+
+</Gallery>
+
+## Session 4, part two: getting FP64 back, and computing inside memory
+
+The programme lists KLA's talk as *Making FP64 Fast Again on Modern GPUs*. Its first chart explains the title. From Volta to Rubin, peak FP16 throughput grows 32x and FP64 grows 5x, while a lot of physics simulation still needs FP64.
+
+<Bars
+  unit="x"
+  highlight={2}
+  caption="Growth in peak throughput from Volta to Rubin, as printed on the KLA slide, which cites NVIDIA architecture whitepapers."
+  items={[
+    { label: "FP16 / BF16", value: 32 },
+    { label: "TF32", value: 13 },
+    { label: "FP64", value: 5 },
+  ]}
+/>
+
+Their workload is batches of small, badly conditioned complex linear systems. They leave the LU factorisation to NVIDIA's cuSOLVER and replace the triangular substitution with their own kernel in Triton, built on float-float arithmetic: each 64-bit value is carried as a pair of 32-bit floats.
+
+One slide was about a bug. The method depends on getting the rounding error of each multiply exactly. The compiler fused the multiply and add into one instruction, which skips that rounding, so the error term came out wrong. The fix was a line of inline PTX the compiler would not touch, at no performance cost.
+
+<Gallery>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/gpu-fp64-scaling.webp"
+  alt="Line chart of peak GPU throughput by precision from Volta to Rubin with FP64 nearly flat"
+  caption="GPUs scaling everything except FP64. (11:33 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4944}
+  height={1767}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/batched-solve-workload.webp"
+  alt="Workflow slide: batch of complex systems, LU factorisation, custom triangular substitution, solution"
+  caption="The workload, and the one stage they rewrote. (11:34 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4925}
+  height={1770}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/float-float-triton.webp"
+  alt="Slide on building float-float in Triton showing the intended and emitted instruction sequences"
+  caption="The compiler trap. (11:38 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4870}
+  height={1740}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/triangular-substitution-kernel.webp"
+  alt="Diagram of blocked batched triangular substitution with a block update and a diagonal solve"
+  caption="The blocked triangular substitution kernel. (11:40 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4944}
+  height={1789}
+/>
+
+</Gallery>
+
+Emulation costs about 21 FP32 operations for one FP64 multiply-add, so it only pays when FP32 is far more than 21 times faster than FP64. The slide's table says that rules out the data-centre parts: A100, H100 and B200 run FP32 at 2x their FP64 rate, R200 at 4x. On those, native FP64 still wins. On the RTX Pro 6000 the ratio is 64x, and there they measured 3.0 to 3.2x over native at matrix size 378 and 4.8x at size 9.
+
+Accuracy held: a residual of 3e-10 or better on every dataset, against a target of 1e-6. Their faster, lower-precision variant missed the hardest case by 1000x. They also compared against mixed-precision iterative refinement, and the float-float kernel finished first at 54 to 86 ms against about 97 ms for the closest rival.
+
+<Gallery>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/emulation-op-count.webp"
+  alt="Table of FP64 and FP32 throughput for five GPUs with a break-even line and an operation count model"
+  caption="Why emulation only wins on some GPUs. (11:39 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4918}
+  height={1778}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/float-float-accuracy.webp"
+  alt="Bar chart of residuals for native FP64, float-float and a lower precision variant across six datasets"
+  caption="Accuracy across datasets. (11:41 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4933}
+  height={1770}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/iterative-refinement-comparison.webp"
+  alt="Horizontal bar chart comparing end-to-end time of the kernel against iterative refinement pipelines"
+  caption="Against mixed-precision iterative refinement. (11:43 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4952}
+  height={1793}
+/>
+
+</Gallery>
+
+The session's SCOPE talk, from Kyungpook National University, moved the argument from precision to memory. It targets processing-in-memory hardware from UPMEM, where small processors called DPUs work alongside the CPU. Their test case was k-mer counting, which means counting every length-k substring of a huge pile of DNA reads.
+
+Porting a fast CPU tool straight to UPMEM's DPUs went badly, and the slide showed it: supermer generation ran at 74.2 MB/s on 256 DPUs against 282.3 MB/s on the CPU alone. The slide blamed variable-length records, frequent hashing, data-dependent branches and stalls. Their design has the CPU and DPUs share stages of a streaming pipeline instead of just splitting the steps between them.
+
+<Gallery>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/scope-pim-title.webp"
+  alt="Title slide for SCOPE, shared-stage CPU-DPU orchestration for processing-in-memory"
+  caption="SCOPE title slide. (11:49 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4944}
+  height={1770}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/pim-execution-models.webp"
+  alt="Slide tracing processing-in-memory execution models from porting to multi-batch to shared-stage"
+  caption="How PIM execution models got here. (11:50 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4907}
+  height={1759}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/kmer-counting.webp"
+  alt="Slide explaining k-mer counting with a short DNA sequence example"
+  caption="K-mer counting, the test case. (11:51 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4900}
+  height={1792}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/naive-pim-offloading.webp"
+  alt="Two charts showing skewed partitioning and lower supermer throughput on DPUs than on the CPU"
+  caption="Why naive offloading lost to the CPU. (11:52 AM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4907}
+  height={1767}
+/>
+
+</Gallery>
+
+## The afternoon: a graph structure, then AMD's pitch to universities
+
+After lunch I have one technical slide, on a structure called Graphvine for graphs that change. Each vertex points to a small record with its degree and the last block written, which leads to a chain of edge blocks, and each block holds a contiguous array of neighbours about the size of the average degree.
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/graphvine-data-structure.webp"
+  alt="Diagram of the Graphvine data structure with a vertex dictionary, edge sentinel and chained edge blocks"
+  caption="The Graphvine layout. (2:18 PM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4951}
+  height={1778}
+/>
+
+The industry keynote at 3:45 was AMD's, titled *Scaling AI Education & Research: Edge, HPC & Adaptive Computing with AUP*, with Prakash Raghavendra, Jayashree HV and Viren Luke Radhakrishnan listed as speakers. For students and faculty, the slides listed several ways to get compute:
+
+- A Slurm cluster with EPYC CPUs and Instinct GPUs from MI210 to MI350X, with node hours for faculty and postdoc investigators.
+- AMD Developer Cloud, pay-as-you-go, with one or eight MI300X GPUs (192 GB or 1,536 GB of GPU memory) and starting credits.
+- AUP Learning Cloud, shown as an open-source JupyterHub-on-K3s setup for Radeon and Ryzen AI machines.
+- Hardware donations and research grants to academic partners.
+
+<Gallery>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/amd-rocm.webp"
+  alt="AMD ROCm open software ecosystem slide with the software stack, a speaker on stage"
+  caption="The ROCm stack. (3:54 PM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4333}
+  height={1982}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/amd-university-program.webp"
+  alt="AMD University Program mission slide with a speaker on stage"
+  caption="The university programme's mission. (3:54 PM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4296}
+  height={2000}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/amd-compute-resources.webp"
+  alt="Slide of five compute resources for academics from a partner cluster to a developer cloud"
+  caption="Five routes to compute. (3:56 PM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4962}
+  height={1833}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/amd-ai-hpc-cluster.webp"
+  alt="Slide on the university programme AI and HPC cluster with GPU models and eligibility"
+  caption="The academic cluster and who can apply. (3:58 PM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4963}
+  height={1852}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/amd-developer-cloud.webp"
+  alt="Slide on AMD Developer Cloud with one-GPU and eight-GPU instance specifications"
+  caption="Developer Cloud instance sizes. (3:59 PM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4944}
+  height={1851}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/aup-learning-cloud.webp"
+  alt="Architecture diagram of the AUP Learning Cloud platform"
+  caption="AUP Learning Cloud, top to bottom. (4:05 PM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4944}
+  height={1804}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/amd-developer-program-benefits.webp"
+  alt="Slide of AMD AI Developer Program benefits in four columns"
+  caption="Developer programme benefits. (3:59 PM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4926}
+  height={1815}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/amd-developer-program-join.webp"
+  alt="Slide on who should join the AMD AI Developer Program and how"
+  caption="How to join. (4:01 PM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4907}
+  height={1815}
+/>
+
+</Gallery>
+
+The last slide I photographed was [AMD PACE](https://github.com/amd/AMD-PACE), an inference engine and agent runtime for EPYC CPUs: serving, pruning stale context, speculative decoding, quantisation and agent workflows. The day began with agents running accelerators and ended with agents running on CPUs.
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/amd-pace.webp"
+  alt="AMD PACE slide with five optimisation areas for inference and agents on EPYC processors"
+  caption="AMD PACE. (4:13 PM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={4999}
+  height={1804}
+/>
+
+## What this post leaves out
+
+The programme had more than I can show. I have no photos of the other session 4 papers, the poster lightning talks, the rest of the early-afternoon sessions, the best paper nominees or the evening poster session. I did photograph a few research posters mid-morning, but they are their authors' work, so they stay off this page.
+
+Two quieter moments from the day: the hotel lounge at lunch, and the main hall empty at three.
+
+<Gallery>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/lounge-window.webp"
+  alt="Hotel lounge with grey sofas facing a tall window full of bamboo"
+  caption="The lounge at lunch. (12:12 PM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={3280}
+  height={2464}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/hotel-lobby.webp"
+  alt="Hotel lobby corridor with sofas and December decorations"
+  caption="The lobby corridor. (12:12 PM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={3280}
+  height={2464}
+/>
+
+<Figure
+  src="/posts/hipc-2026-day-3-agentic-science-keynote-hpc-talks/empty-hall.webp"
+  alt="Empty conference hall with rows of chairs facing a wide HiPC banner screen"
+  caption="The hall between sessions. (3:02 PM)"
+  credit="Viraj Nalbalwar"
+  creditLabel="Photo"
+  zoom
+  width={7295}
+  height={2593}
+/>
+
+</Gallery>
+
+Earlier days: [day 1, the quantum and AI-network tutorials](/posts/hipc-2026-day-1-quantum-hpc-arise-tutorials) and [day 2, Nvidia's AI-for-India keynote](/posts/hipc-2026-day-2-nvidia-india-ai-keynote-sponsor-talks).
